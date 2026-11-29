@@ -196,15 +196,14 @@ pub fn remove_archived(root: &Path, id: &str, confirmation: &str) -> Result<Remo
     let parent_metadata = safe_dir(&parent)?;
     checked_tree(&source, &parent_metadata)?;
     let staged = parent.join(format!("{DELETING}{id}"));
-    let mut builder = fs::DirBuilder::new();
     #[cfg(unix)]
-    {
+    let reservation = {
         use std::os::unix::fs::DirBuilderExt;
-        builder.mode(0o700);
-    }
-    builder
-        .create(&staged)
-        .map_err(|e| format!("Cannot reserve removal directory: {e}"))?;
+        fs::DirBuilder::new().mode(0o700).create(&staged)
+    };
+    #[cfg(not(unix))]
+    let reservation = fs::create_dir(&staged);
+    reservation.map_err(|e| format!("Cannot reserve removal directory: {e}"))?;
     let detached = staged.join("workspace");
     if let Err(error) = fs::rename(&source, &detached) {
         let _ = fs::remove_dir(&staged);
