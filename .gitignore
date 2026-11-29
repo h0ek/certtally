@@ -15,6 +15,8 @@ Thumbs.db
 *.log
 *.key
 *.pem
+*.age
+*.agekey
 *.p12
 *.pfx
 *.db

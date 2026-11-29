@@ -1,4 +1,5 @@
 import {rotatePin,manifestPin} from './trust-pins.mjs';
+import { execFileSync } from 'node:child_process';
 import { createHash, createPrivateKey, createPublicKey, sign, verify } from 'node:crypto';
 import { lstat, open, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -12,10 +13,18 @@ const maxManifest = 16 * 1024;
 const maxArtifact = 1024 * 1024 * 1024;
 const targets = ['linux-x86_64', 'windows-x86_64'];
 const message = bytes => Buffer.concat([context, bytes]);
+const releaseTag = /^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-(alpha|beta|rc)\.(0|[1-9][0-9]*))?$/;
+
+export function parseReleaseTag(tag) {
+  const fields = typeof tag === 'string' && tag === tag.trim() ? releaseTag.exec(tag) : null;
+  if (!fields || fields.slice(1, 4).some(part => Number(part) > 0xffffffff)) {
+    throw Error('Expected canonical release tag vMAJOR.MINOR.PATCH with optional -alpha.N, -beta.N or -rc.N');
+  }
+  return { version: tag.slice(1), prerelease: fields[4] !== undefined };
+}
 
 export function artifactNames(tag) {
-  if (typeof tag !== 'string' || !/^v(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)$/.test(tag) || tag.slice(1).split('.').some(part => Number(part) > 0xffffffff) || tag.includes('\n')) throw Error('Expected canonical stable release tag vMAJOR.MINOR.PATCH');
-  const version = tag.slice(1);
+  const { version } = parseReleaseTag(tag);
   return [`certtally-${version}-linux-x86_64.AppImage`, `certtally-${version}-windows-x86_64.exe`];
 }
 
@@ -57,7 +66,7 @@ export function signManifest(key, pin, bytes, tag) {
   return sign(null, message(bytes), key).toString('hex');
 }
 
-async function hashArtifact(path) {
+export async function hashArtifact(path) {
   const before = await lstat(path);
   if (!before.isFile() || before.size < 1 || before.size > maxArtifact) throw Error(`Invalid artifact file: ${path}`);
   const file = await open(path, 'r');
@@ -132,6 +141,13 @@ async function main(args) {
   if (!['sign', 'verify'].includes(action) || rest.length !== (action === 'sign' ? 3 : 2)) throw Error('Usage: node scripts/release-signing.mjs --check | pin PUBLIC_PEM | sign DIRECTORY TAG PRIVATE_PEM | verify DIRECTORY TAG');
   if (!validPin(pin)) throw Error('Configure the update public key before signing or verifying a release');
   const [directory, tag, keyPath] = rest;
+  parseReleaseTag(tag);
+  if (action === 'sign') {
+    execFileSync(process.execPath, [fileURLToPath(new URL('./release-build.mjs', import.meta.url)), 'check'], {
+      env: { ...process.env, GITHUB_REF: `refs/tags/${tag}` },
+      stdio: 'inherit',
+    });
+  }
   const signingPin = await manifestPin(tag,pin);
   if (action === 'sign') {
     const bytes = await buildManifest(directory, tag);

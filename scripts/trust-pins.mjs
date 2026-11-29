@@ -36,11 +36,15 @@ export async function rotatePin(file, otherFile, expected, pemFile) {
   } finally { await rm(staging,{recursive:true,force:true}); }
 }
 
-const stable = /^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/u;
+function stableVersion(tag) {
+  if (typeof tag !== 'string' || tag !== tag.trim()) return null;
+  const fields = /^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/u.exec(tag);
+  return fields && fields.slice(1).every(part => Number(part) <= 0xffffffff) ? fields : null;
+}
 
 export function bridgePin(tag, embedded, bridge, prior) {
   if (!bridge || bridge.tag !== tag) return embedded;
-  const next = stable.exec(tag), old = stable.exec(bridge.previous);
+  const next = stableVersion(tag), old = stableVersion(bridge.previous);
   if (!next || !old || Object.keys(bridge).sort().join(',') !== 'previous,tag' || !valid(prior) ||
       !valid(embedded) || prior === embedded) throw Error('Invalid release key transition');
   const a = next.slice(1).map(BigInt), b = old.slice(1).map(BigInt);
@@ -55,8 +59,9 @@ export async function manifestPin(tag, embedded) {
   try { bridge=JSON.parse(await readFile(join(root,'release/trust/transition.json'),'utf8')); }
   catch(error) { if (error.code === 'ENOENT') return embedded; throw error; }
   if (bridge.tag !== tag) return embedded;
-  if (!stable.test(bridge.previous)) throw Error('Invalid previous stable tag');
-  execFileSync('git',['merge-base','--is-ancestor',bridge.previous,'HEAD'],{cwd:root});
-  const prior = execFileSync('git',['show',bridge.previous+':release/trust/update-public-key.hex'],{cwd:root,encoding:'utf8'}).trim();
+  if (!stableVersion(tag) || !stableVersion(bridge.previous)) throw Error('A release key transition requires stable tags');
+  const previous = `refs/tags/${bridge.previous}`;
+  execFileSync('git',['merge-base','--is-ancestor',previous,'HEAD'],{cwd:root});
+  const prior = execFileSync('git',['show',`${previous}:release/trust/update-public-key.hex`],{cwd:root,encoding:'utf8'}).trim();
   return bridgePin(tag,embedded,bridge,prior);
 }

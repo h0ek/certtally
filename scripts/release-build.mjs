@@ -4,18 +4,19 @@ import { constants } from 'node:fs';
 import { chmod, copyFile, lstat, mkdir, open, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { artifactNames, verifyDirectory } from './release-signing.mjs';
+import { artifactNames, hashArtifact, parseReleaseTag, verifyDirectory } from './release-signing.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const maxArtifact = 1024 * 1024 * 1024;
-const versionPattern = /^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-(?:alpha|beta|rc)\.(?:0|[1-9][0-9]*))?$/;
+const licensesName = 'THIRD-PARTY-LICENSES.tar.gz';
 
 export function checkedVersion(versions, ref = '') {
   const version = versions[0];
-  if (typeof version !== 'string' || version !== version.trim() || !versionPattern.test(version) || version.split('-')[0].split('.').some(part => Number(part) > 0xffffffff) || versions.some(value => value !== version)) throw Error('Application versions are invalid or disagree');
+  if (typeof version !== 'string' || versions.some(value => value !== version)) throw Error('Application versions are invalid or disagree');
+  parseReleaseTag(`v${version}`);
   if (ref.startsWith('refs/tags/')) {
     const tag = ref.slice('refs/tags/'.length);
-    artifactNames(tag);
+    parseReleaseTag(tag);
     if (tag !== `v${version}`) throw Error('Release tag does not match application version');
   }
   return version;
@@ -49,7 +50,7 @@ async function checkArtifact(path, platform) {
   } finally { await handle.close(); }
 }
 
-async function configuration() {
+async function configuration(ref = process.env.GITHUB_REF ?? '') {
   const json = async name => JSON.parse(await readFile(join(root, name), 'utf8'));
   const pkg = await json('package.json');
   const lock = await json('package-lock.json');
@@ -57,8 +58,8 @@ async function configuration() {
   const metadata = JSON.parse(execFileSync('cargo', ['metadata', '--locked', '--no-deps', '--format-version', '1'], { cwd: root, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 }));
   const members = metadata.packages.filter(item => metadata.workspace_members.includes(item.id));
   if (members.length !== 3 || !members.some(item => item.name === 'certtally')) throw Error('Unexpected Rust workspace');
-  const version = checkedVersion([pkg.version, lock.version, lock.packages?.['']?.version, tauri.version, ...members.map(item => item.version)], process.env.GITHUB_REF ?? '');
-  const tagged = process.env.GITHUB_REF?.startsWith('refs/tags/') === true;
+  const version = checkedVersion([pkg.version, lock.version, lock.packages?.['']?.version, tauri.version, ...members.map(item => item.version)], ref);
+  const tagged = ref.startsWith('refs/tags/');
   const readPin = async name => (await readFile(join(root,name),'utf8')).trim();
   checkPins(await readPin('release/trust/update-public-key.hex'),await readPin('templates/trust/catalog-public-key.hex'),tagged);
   if (tagged) {
@@ -95,10 +96,11 @@ async function stage(platform) {
 export async function prepareChecksums(directory, tag, pin) {
   const manifest = await verifyDirectory(directory, tag, pin);
   for (const artifact of manifest.artifacts) await checkArtifact(join(directory, artifact.filename), artifact.target);
-  const names = ['SHA256SUMS', 'certtally-release.json', 'certtally-release.sig', ...artifactNames(tag)];
+  const names = ['SHA256SUMS', 'certtally-release.json', 'certtally-release.sig', licensesName, ...artifactNames(tag)];
   const entries = await readdir(directory);
   if (entries.some(name => !names.includes(name))) throw Error('Unexpected files in release directory');
-  const sums = `${manifest.artifacts.map(item => `${item.sha256}  ${item.filename}`).join('\n')}\n`;
+  const { sha256 } = await hashArtifact(join(directory, licensesName));
+  const sums = [...manifest.artifacts.map(item => `${item.sha256}  ${item.filename}`), `${sha256}  ${licensesName}`, ''].join('\n');
   const path = join(directory, 'SHA256SUMS');
   try { await writeFile(path, sums, { flag: 'wx' }); } catch (error) {
     if (error.code !== 'EEXIST' || !(await lstat(path)).isFile() || await readFile(path, 'utf8') !== sums) throw error;
@@ -109,15 +111,17 @@ export async function prepareChecksums(directory, tag, pin) {
 async function main(args) {
   if (args.length === 1 && args[0] === 'check') {
     console.log(`Release inputs agree: ${(await configuration()).version}`);
+  } else if (args.length === 2 && args[0] === 'classify') {
+    console.log(parseReleaseTag(args[1]).prerelease ? 'prerelease' : 'stable');
   } else if (args.length === 2 && args[0] === 'stage') {
     await stage(args[1]);
   } else if (args.length === 3 && args[0] === 'prepare') {
     const pin = (await readFile(join(root, 'release/trust/update-public-key.hex'), 'utf8')).trim();
-    const { version } = await configuration();
-    if (`v${version}` !== args[2]) throw Error('Release tag must match the checked-out source version');
+    parseReleaseTag(args[2]);
+    await configuration(`refs/tags/${args[2]}`);
     await prepareChecksums(resolve(args[1]), args[2], await manifestPin(args[2],pin));
     console.log('Signed artifacts verified and SHA256SUMS ready. No files uploaded.');
-  } else throw Error('Usage: node scripts/release-build.mjs check | stage PLATFORM | prepare DIRECTORY TAG');
+  } else throw Error('Usage: node scripts/release-build.mjs check | classify TAG | stage PLATFORM | prepare DIRECTORY TAG');
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main(process.argv.slice(2)).catch(error => { console.error(error.message); process.exitCode = 1; });

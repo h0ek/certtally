@@ -1,43 +1,64 @@
 # Release procedure
 
-The **CI** workflow runs on pull requests and pushes to `main`. **Release builds** reuses those checks and packages native Linux and Windows x86_64 candidates for `h0ek/certtally`. Both workflows have read-only repository permissions. Signing stays outside CI.
+**CI** checks pull requests and pushes to `main`. **Release builds** uses those checks to package Linux and Windows x86_64 candidates from `h0ek/certtally`. These workflows have read-only repository permissions. Keep both lockfiles tracked.
 
-While the repository is private, dispatch **Release builds** from a reviewed branch to package candidates. Stable `vMAJOR.MINOR.PATCH` tags also trigger the workflow and must match the Cargo workspace, npm package and lockfile, and Tauri versions. The in-app updater and signed release helper accept stable tags. Keep `Cargo.lock` and `package-lock.json` tracked throughout packaging.
+## Build and verify candidates
 
-## Source publication, alpha testing and stable releases
+Use a dedicated [age identity](https://github.com/FiloSottile/age) stored outside the repository and backed up separately from the signing keys. Configure only its public recipient as the repository Actions variable `CERTTALLY_CANDIDATE_RECIPIENT`. Signed-in readers can download workflow artifacts from a public repository, so the workflow uploads encrypted executables and small build receipts. The recipient alone permits encryption. Decryption requires the private identity.
 
-- Publish the reviewed source from a fresh Git history. This starts CI on `main` and requires no tag, binary, or signing key.
-- Use a controlled environment for candidate builds. Workflow artifacts in a public repository can be downloaded by signed-in readers, so the current packaging workflow only uploads candidates while the repository is private. Keep prepublication build output in private storage. Run the intended platform tests and complete the license review for the exact binaries before distribution.
-- The draft helper and in-app updater accept stable tags. A public GitHub alpha prerelease requires a separately reviewed and approved publication procedure. Keep the stable tag, signature and update checks in place.
+```sh
+umask 077
+age-keygen -o "$AGE_IDENTITY"
+age-keygen -y "$AGE_IDENTITY" |
+  gh variable set CERTTALLY_CANDIDATE_RECIPIENT --repo h0ek/certtally
+```
 
-## Stable release
+Dispatch **Release builds** from `main` for private acceptance testing. A canonical version tag starts the same build from its exact commit. Use `vMAJOR.MINOR.PATCH` for stable releases. Add `-alpha.N`, `-beta.N`, or `-rc.N` for prereleases. Tags must match all Rust, npm and Tauri versions and pass the production pin and catalogue checks. The in-app updater follows stable releases. Install later prereleases manually.
 
-Before distributing executables, complete the native platform tests, dependency review, security review and artifact-specific license review. For a signed stable release, configure both independent Ed25519 public keys, sign a current catalogue index, and commit only public material. Review the action pins and dependencies. Enable protected release tags and immutable releases on GitHub. Hosted runner images, system packages and build toolchains can change between runs.
+Choose one successful run for both platforms and record the run ID, attempt, source commit and GitHub archive digests. Use encrypted local storage for the download and staging directories. Set `RUN`, `TAG`, `COMMIT`, `DOWNLOADS`, `STAGING`, and `AGE_IDENTITY` to their reviewed values. The two directories should be empty before use.
 
-Take both candidates from the same successful run for the reviewed tag into a clean directory outside the checkout. Record the run ID, the commit SHA and the digest of each uploaded archive before unpacking it. The only executable release assets are:
+```sh
+set -e
+REPO=h0ek/certtally
+gh api "repos/$REPO/actions/runs/$RUN" > "$DOWNLOADS/run.json"
+ATTEMPT=$(gh api "repos/$REPO/actions/runs/$RUN" --jq .run_attempt)
+gh api "repos/$REPO/actions/runs/$RUN/artifacts" --jq '.artifacts[] | [.name,.digest] | @tsv'
+gh run download "$RUN" --repo "$REPO" --dir "$DOWNLOADS" --pattern "certtally-*-attempt-$ATTEMPT"
+version=${TAG#v}
+for platform in linux-x86_64 windows-x86_64; do
+  case "$platform" in linux-*) extension=AppImage ;; *) extension=exe ;; esac
+  filename="certtally-$version-$platform.$extension"
+  test ! -e "$STAGING/$filename"
+  age --decrypt --identity "$AGE_IDENTITY" --output "$STAGING/$filename" \
+    "$DOWNLOADS/certtally-$platform-attempt-$ATTEMPT/$filename.age"
+done
+chmod +x "$STAGING/certtally-$version-linux-x86_64.AppImage"
+node scripts/candidate-provenance.mjs verify "$DOWNLOADS/run.json" "$TAG" "$COMMIT" "$DOWNLOADS" "$STAGING"
+```
 
-- `certtally-<version>-linux-x86_64.AppImage`
-- `certtally-<version>-windows-x86_64.exe`
+For a manual build from `main`, use `review` instead of `verify` in the last command. If a platform build fails, rerun the full workflow with `gh run rerun "$RUN" --repo "$REPO"` so both receipts come from the same attempt. A manual build can prepare acceptance before tag approval. Repeat the relevant checks on new bytes after tagging.
 
-Windows requires WebView2. Linux requires a compatible host and AppImage runtime support. Build artifacts are not published releases or signed updates.
+## Prepare and approve a draft
 
-Sign and timestamp the Windows executable with the approved Authenticode provider, retaining the canonical name. Verify the publisher identity, chain and timestamp on native Windows. Test the final AppImage and signed EXE before signing their exact bytes with the offline update key. Do not modify either file afterward. A manifest signature is independent of Authenticode and does not guarantee SmartScreen reputation.
+Report the proposed commit, CI, test and licensing results before creating the tag. After approval, tag that commit and push the tag. Use the successful tag run and prepare `THIRD-PARTY-LICENSES.tar.gz` for its exact executables. Use a clean checkout of the exact tag. Keep the release notes and staging directory outside the checkout.
 
-From a clean checkout of the exact stable tag, with `STAGING`, `TAG`, `UPDATE_PRIVATE_KEY`, `RELEASE_NOTES` and `TRUSTED_CA_BUNDLE` set to the external directory, stable tag, external Ed25519 private PEM, reviewed release notes and trusted CA bundle respectively:
+The Windows portable EXE is distributed without Authenticode for stable releases and prereleases. Microsoft Defender SmartScreen may warn about it, and Smart App Control may block it. The Ed25519 manifest covers the exact bytes of both executables. It provides CertTally release verification independently of Windows publisher verification.
+
+After native acceptance and license review, sign the manifest offline. Return to the connected checkout to create the draft:
 
 ```sh
 node scripts/release-signing.mjs sign "$STAGING" "$TAG" "$UPDATE_PRIVATE_KEY"
 node scripts/release-build.mjs prepare "$STAGING" "$TAG"
-./scripts/draft-release.sh "$TAG" "$STAGING" "$RELEASE_NOTES" "$TRUSTED_CA_BUNDLE"
+./scripts/draft-release.sh "$TAG" "$STAGING" "$RELEASE_NOTES" "$RUN"
 ```
 
-The private key must remain outside the repository and CI. The CA bundle must contain appropriate trusted code-signing and timestamp roots, obtained independently of the downloaded binaries. The draft helper requires current GitHub CLI and osslsigncode. It checks the remote tag object, signatures, hashes, executable headers, checksum file and Authenticode chain before uploading exactly the five named assets. It does not publish. If any verification fails, investigate rather than bypass it. Native Windows publisher and timestamp verification remains a separate required manual gate.
+The helper checks the exact remote tag, successful workflow and current build attempt, artifact receipts, signed executable hashes, executable headers and required license archive. It creates a draft with the two executables, `certtally-release.json`, `certtally-release.sig`, `SHA256SUMS`, and `THIRD-PARTY-LICENSES.tar.gz`. It sets the prerelease flag from the tag and refuses a tag with an existing draft or release. If upload stops partway through, inspect the existing draft before adding any missing assets.
 
-Review the draft and its downloaded assets using `node scripts/release-signing.mjs verify DIRECTORY TAG`; verify the checksum file and test actual downloads. Publish the draft as latest only after acceptance. Never replace published binaries or re-sign different bytes under the same stable tag. Issue a new version instead. GitHub automatically supplies its source archives in addition to the five explicit release assets. Gear Lever users can match `certtally-*-linux-x86_64.AppImage` (stable regex: `^certtally-\d+\.\d+\.\d+-linux-x86_64\.AppImage$`); external update managers are not assumed to verify CertTally's detached signature.
+Download the staged assets for review. Run `node scripts/release-signing.mjs verify DIRECTORY TAG` and `(cd DIRECTORY && sha256sum -c SHA256SUMS)`. Compare the draft with the approved artifact list and review the notes. Publish only after final approval. Keep prereleases off the stable update channel. Set a stable release as latest when approved. Use a new version to fix published bytes. GitHub supplies the source archives.
 
 ## Signing keys
 
-Create the catalogue and update keys independently on an offline machine in encrypted storage outside the source checkout. Use restrictive permissions and record each public fingerprint separately. Back up the encrypted private keys to separate offline media, store their passphrases separately and test that the backup can recover the expected public fingerprint. Keep Authenticode signing in its approved provider or hardware-backed store. GitHub Actions builds need neither private Ed25519 key nor the Authenticode credential.
+Create the catalogue and update keys independently on an offline machine in encrypted storage outside the source checkout. Use restrictive permissions and record each public fingerprint separately. Back up the encrypted private keys to separate offline media, store their passphrases separately and test that the backup can recover the expected public fingerprint. GitHub Actions requires only the age public recipient. Keep both signing keys and the age private identity offline.
 
 On an offline Linux machine, set `KEYS` to a private directory on encrypted storage and run the following commands once after approval:
 
@@ -66,7 +87,7 @@ For a release manifest, use `openssl pkey -in "$KEYS/update.encrypted.pem" | nod
 ## Native acceptance
 
 - Verify the SHA-256 of the exact files under test. Run the AppImage on Fedora and Debian with FUSE and without `APPIMAGE_EXTRACT_AND_RUN`. Test launch from Gear Lever and the installed desktop entry. Record the distro version and the launch method.
-- On x86_64 Windows, check `Get-FileHash -Algorithm SHA256 .\certtally.exe` and `Get-AuthenticodeSignature .\certtally.exe`, then run the portable file under a normal user account with WebView2. Check the signer and timestamp on the exact distributed EXE.
+- On x86_64 Windows, check the executable with `Get-FileHash -Algorithm SHA256` and compare against the verified manifest. Run the downloaded portable file under a normal account with WebView2. Record any SmartScreen warning or Smart App Control block with Windows protections enabled.
 - Use a disposable OS account or VM snapshot on both platforms. Open the app, create a profile, attach a file, restart and reopen the attachment. Create a ZIP backup and restore it into a new profile. For migration, make a profile in the previous build, close it and open the new build. Check that it opens the profile under the new path and retains the old copy. For a separate conflict test, seed both locations before startup and check that both are preserved.
 - For updates, use an isolated signed test setup, and verify the available download, integrity rejection after a byte change, successful replacement and recovery while retaining the tested profile and attachments. Use the verified previous executable and the profile backup for recovery. Record the exact supported update pair and the failure exercised.
 

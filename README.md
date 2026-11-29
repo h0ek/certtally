@@ -51,6 +51,8 @@ If your system doesn’t have FUSE, try `APPIMAGE_EXTRACT_AND_RUN=1 ./certtally-
 
 **Windows (x86_64).** Save the portable EXE to a local folder and open it. There’s no installer. If Windows is missing the WebView2 Runtime, install the Evergreen Runtime from [Microsoft](https://developer.microsoft.com/en-us/microsoft-edge/webview2/).
 
+The portable EXE has no Authenticode signature. Microsoft Defender SmartScreen may warn about it, and Smart App Control may block it.
+
 ## Get started
 
 1. To try the app with sample records, open **Settings → Profiles** and choose **Create demo profile**. You can also start with the empty Personal profile.

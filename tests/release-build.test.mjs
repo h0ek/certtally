@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { generateKeyPairSync } from 'node:crypto';
-import { mkdtemp, writeFile, readFile, rm } from 'node:fs/promises';
+import { createHash, generateKeyPairSync } from 'node:crypto';
+import { mkdtemp, writeFile, readFile, mkdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { checkedVersion, candidateName, checkHeader, prepareChecksums } from '../scripts/release-build.mjs';
@@ -24,14 +24,19 @@ function windowsHeader() {
   return bytes;
 }
 
-test('release names and versions match across metadata and stable tags', () => {
+test('release names and versions match across metadata and supported tags', () => {
   assert.equal(checkedVersion(['1.0.0', '1.0.0'], 'refs/tags/v1.0.0'), '1.0.0');
   assert.equal(candidateName('1.0.0-alpha.1', 'linux-x86_64'), 'certtally-1.0.0-alpha.1-linux-x86_64.AppImage');
   assert.equal(candidateName('1.0.0', 'windows-x86_64'), 'certtally-1.0.0-windows-x86_64.exe');
   for (const invalid of ['01.0.0', '1.0.0\n', '../1.0.0', '4294967296.0.0', '1.0.0+build']) assert.throws(() => checkedVersion([invalid]));
   assert.throws(() => checkedVersion(['1.0.0', '1.0.1']));
   assert.throws(() => checkedVersion(['1.0.0'], 'refs/tags/v1.0.1'));
-  assert.throws(() => checkedVersion(['1.0.0-alpha.1'], 'refs/tags/v1.0.0-alpha.1'));
+  for (const channel of ['alpha', 'beta', 'rc']) {
+    const version = `1.0.0-${channel}.1`;
+    assert.equal(checkedVersion([version, version], `refs/tags/v${version}`), version);
+    assert.throws(() => checkedVersion([version], 'refs/tags/v1.0.0'));
+    assert.throws(() => checkedVersion([version], `refs/tags/v1.0.0-${channel}.2`));
+  }
   assert.throws(() => candidateName('1.0.0', 'linux-aarch64'));
 });
 
@@ -51,9 +56,10 @@ test('candidate header checks reject wrong formats and architectures', () => {
 test('release preparation requires signed exact artifacts and preserves existing checksum files', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'ct-release-build-'));
   try {
-    const tag = 'v1.0.0';
-    const linux = candidateName('1.0.0', 'linux-x86_64');
-    const windows = candidateName('1.0.0', 'windows-x86_64');
+    const tag = 'v1.0.0-alpha.1';
+    const linux = candidateName('1.0.0-alpha.1', 'linux-x86_64');
+    const windows = candidateName('1.0.0-alpha.1', 'windows-x86_64');
+    const licenseName = 'THIRD-PARTY-LICENSES.tar.gz';
     const { privateKey } = generateKeyPairSync('ed25519');
     const pin = rawPublicKey(privateKey);
     await writeFile(join(directory, linux), linuxHeader());
@@ -62,9 +68,20 @@ test('release preparation requires signed exact artifacts and preserves existing
     await writeFile(join(directory, 'certtally-release.json'), bytes);
     await writeFile(join(directory, 'certtally-release.sig'), signManifest(privateKey, pin, bytes, tag));
     await assert.rejects(prepareChecksums(directory, tag, 'a'.repeat(64)));
+    await assert.rejects(prepareChecksums(directory, tag, pin), /ENOENT/);
+    await mkdir(join(directory, licenseName));
+    await assert.rejects(prepareChecksums(directory, tag, pin), /Invalid artifact/);
+    await rm(join(directory, licenseName), { recursive: true });
+    const licenses = Buffer.from('redistribution material fixture');
+    await writeFile(join(directory, licenseName), licenses);
     const sums = await prepareChecksums(directory, tag, pin);
+    assert.match(sums, new RegExp(`${createHash('sha256').update(licenses).digest('hex')}  THIRD-PARTY-LICENSES\\.tar\\.gz\n$`));
     assert.equal(await readFile(join(directory, 'SHA256SUMS'), 'utf8'), sums);
     assert.equal(await prepareChecksums(directory, tag, pin), sums);
+    await writeFile(join(directory, licenseName), 'changed license archive');
+    await assert.rejects(prepareChecksums(directory, tag, pin));
+    assert.equal(await readFile(join(directory, 'SHA256SUMS'), 'utf8'), sums);
+    await writeFile(join(directory, licenseName), licenses);
     await writeFile(join(directory, 'unexpected'), 'x');
     await assert.rejects(prepareChecksums(directory, tag, pin), /Unexpected files/);
     await rm(join(directory, 'unexpected'));
