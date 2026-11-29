@@ -1,0 +1,81 @@
+name: Bug report
+description: Report a problem with CertTally.
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before attaching anything, remove personal details and local file paths. Never upload a database, backup, certificate, private document, or secret. Use synthetic records to reproduce problems.
+  - type: input
+    id: version
+    attributes:
+      label: CertTally version
+      description: Include the full version from Settings → About & updates.
+      placeholder: 1.0.0-alpha.1
+    validations:
+      required: true
+  - type: input
+    id: operating-system
+    attributes:
+      label: Operating system
+      description: Include the OS version and Linux distribution, if applicable.
+      placeholder: Fedora 43, Windows 11 25H2
+    validations:
+      required: true
+  - type: input
+    id: package-type
+    attributes:
+      label: Distribution or package type
+      description: For example, AppImage or portable EXE.
+      placeholder: Linux AppImage
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What went wrong?
+      description: Describe the problem and when it occurs.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the smallest set of steps using synthetic records.
+      placeholder: |
+        1. Open …
+        2. Choose …
+        3. Observe …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect the app to do?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Optional logs or additional details
+      description: Remove personal data, database contents, credentials, and local paths before sharing.
+      render: text
+    validations:
+      required: false
+  - type: upload
+    id: screenshots
+    attributes:
+      label: Optional screenshots
+      description: Check each image for names, certificate numbers, private documents, and other personal information before uploading.
+    validations:
+      required: false
+      accept: ".png,.jpg,.jpeg,.webp"

@@ -1,0 +1,10 @@
+[workspace]
+members = ["crates/core", "crates/storage", "src-tauri"]
+resolver = "2"
+
+[workspace.package]
+version = "1.0.0-alpha.1"
+edition = "2021"
+authors = ["Hoek"]
+license = "MIT"
+repository = "https://github.com/h0ek/certtally"

@@ -1,0 +1,5 @@
+{
+  "pin": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+  "manifest": "{\"schema_version\":1,\"tag\":\"v1.0.0\",\"artifacts\":[{\"target\":\"linux-x86_64\",\"filename\":\"certtally-1.0.0-linux-x86_64.AppImage\",\"size\":3,\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},{\"target\":\"windows-x86_64\",\"filename\":\"certtally-1.0.0-windows-x86_64.exe\",\"size\":3,\"sha256\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}]}",
+  "signature": "c56617ecae54c3dcef4c35985b63c237fd4133820c7f3e9987350bf11ac16c7243e4d3e360c3a72930ec3ee90cc11463201850d0303dca5c817f18b1f112880f"
+}

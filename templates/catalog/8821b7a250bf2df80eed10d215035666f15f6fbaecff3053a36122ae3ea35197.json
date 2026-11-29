@@ -1,0 +1,79 @@
+{
+  "schema_version": 2,
+  "templates": [
+    {
+      "id": "comptia.pentest-plus",
+      "revision": 1,
+      "title": "CompTIA PenTest+ ce",
+      "provider": "CompTIA",
+      "effective_on": null,
+      "sources": [
+        {
+          "url": "https://www.comptia.org/en-us/resources/ce/learn/earn-continuing-education-units-ceus/",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.comptia.org/en-us/resources/ce/learn/continuing-education-renewal-fees/",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.comptia.org/en-us/resources/ce/learn/renewing-multiple-certifications/",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.comptia.org/en-us/resources/ce/choose/renew-with-a-single-activity/earn-a-higher-level-comptia-certification/",
+          "verified_on": "2026-11-27"
+        }
+      ],
+      "description": "Continuing Education (CE) credential. Check your certification edition and the renewal shown in your CompTIA account.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": "CEU",
+          "cycle_minimum_milli": 60000,
+          "annual_minimum_milli": null,
+          "annual_period": "unknown",
+          "fee_cadence": "per_cycle",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "conditional",
+        "renewal_anchor": "unknown",
+        "fee_options": [
+          {
+            "condition": "Total CE fee for the three-year cycle when using the paid CEU route",
+            "amount": {
+              "minor_units": 15000,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Qualifying full-renewal route with CE fees waived by CompTIA",
+            "amount": {
+              "minor_units": 0,
+              "currency": "USD",
+              "exponent": 2
+            }
+          }
+        ],
+        "routes": [
+          {
+            "kind": "credits",
+            "description": "Submit eligible CEUs earned during this cycle. Check the exam objectives and documentation."
+          },
+          {
+            "kind": "higher_credential",
+            "description": "Review the applicable higher-credential matrix and confirm which active lower credentials were renewed."
+          }
+        ],
+        "notes": [
+          "Select the highest applicable intent level in your CompTIA account. Earning and renewing a higher credential can have different effects. Verify each individual outcome before recording a renewal."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "bundle": {
+    "active": true,
+    "targets": ["appimage"],
+    "category": "Productivity",
+    "shortDescription": "Track professional certifications and continuing education",
+    "longDescription": "Local-first desktop application for professional certifications, continuing education and renewals."
+  }
+}

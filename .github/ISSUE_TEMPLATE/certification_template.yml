@@ -1,0 +1,190 @@
+name: Certification or catalogue template
+description: Propose a certification template, correct provider requirements, or contribute an activity template.
+title: "[Template]: "
+labels: [certification-template]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can submit a proposal in plain language. Link official provider sources for certification, renewal, fee, and credit rules. Write “Unknown” for amounts or rules you cannot confirm. A maintainer reviews the sources and checks how the policy fits the template format.
+  - type: dropdown
+    id: request-type
+    attributes:
+      label: What are you proposing?
+      options:
+        - A new certification template
+        - An update to an existing template
+        - A correction to certification or renewal rules
+        - A correction to fees or continuing education requirements
+        - A report that template information is out of date
+        - An activity template for the public catalogue
+    validations:
+      required: true
+  - type: input
+    id: certification-name
+    attributes:
+      label: Certification or activity name
+      description: Use the official certification name, or describe the activity template.
+    validations:
+      required: true
+  - type: input
+    id: acronym
+    attributes:
+      label: Certification acronym
+      description: Optional. Use “Unknown” if you cannot confirm one.
+    validations:
+      required: false
+  - type: input
+    id: issuer
+    attributes:
+      label: Issuing organization
+      description: Optional for activity templates.
+    validations:
+      required: false
+  - type: input
+    id: official-url
+    attributes:
+      label: Official certification or provider URL
+      description: Link the provider’s official page for this certification or activity.
+      placeholder: https://example.org/certification
+    validations:
+      required: true
+  - type: input
+    id: existing-template-id
+    attributes:
+      label: Existing template ID
+      description: Leave blank for a new template. For an update, copy the ID shown in the template catalogue.
+      placeholder: provider.certification-name
+    validations:
+      required: false
+  - type: input
+    id: policy-effective-date
+    attributes:
+      label: Policy effective date
+      description: Optional. Use YYYY-MM-DD when the provider states a date, or “Unknown”.
+      placeholder: YYYY-MM-DD or Unknown
+    validations:
+      required: false
+  - type: dropdown
+    id: validity
+    attributes:
+      label: Certification validity or expiry type
+      description: Optional. Choose Unknown when the official policy is unclear.
+      options:
+        - Unknown
+        - Renewable
+        - Fixed expiry
+        - Lifetime
+    validations:
+      required: false
+  - type: input
+    id: validity-period
+    attributes:
+      label: Certification validity period
+      description: Optional. Give the initial validity period, such as 36 months or lifetime, or write “Unknown”.
+    validations:
+      required: false
+  - type: input
+    id: renewal-cycle
+    attributes:
+      label: Renewal cycle
+      description: Optional. Give the number of months or write “Unknown”.
+      placeholder: 36 months or Unknown
+    validations:
+      required: false
+  - type: input
+    id: credit-type
+    attributes:
+      label: Continuing education credit type
+      description: Optional. Examples include CPE, CEU, or PDUs. Leave blank if not applicable or write “Unknown”.
+    validations:
+      required: false
+  - type: textarea
+    id: credit-requirements
+    attributes:
+      label: Credit and renewal requirements
+      description: Optional. Include any multi-year total, annual minimum and annual period (calendar year, anniversary, or custom). Write “Unknown” for unconfirmed values. This is optional for certifications without continuing education requirements.
+      placeholder: |
+        Multi-year total:
+        Cycle length:
+        Annual minimum:
+        Annual period:
+    validations:
+      required: false
+  - type: textarea
+    id: credit-categories
+    attributes:
+      label: Credit categories and limits
+      description: Optional. Describe categories and any annual or cycle caps with a source. The current template schema does not represent per-category limits, so a maintainer will review these separately.
+    validations:
+      required: false
+  - type: textarea
+    id: fees
+    attributes:
+      label: Maintenance or renewal fees
+      description: Optional. Include the amount, ISO currency code, payment frequency, who pays it, and any conditions. Write “Unknown” for unconfirmed values.
+      placeholder: Amount and currency; annual, per cycle, or conditional; source or Unknown
+    validations:
+      required: false
+  - type: textarea
+    id: alternative-routes
+    attributes:
+      label: Alternative renewal routes
+      description: Optional. Describe any official exam, course, higher-credential, or other route. Include a source for each route.
+    validations:
+      required: false
+  - type: textarea
+    id: official-references
+    attributes:
+      label: Official references
+      description: List the official pages or documents that support the certification, credit, fee, and renewal information above. Include publication or effective dates when available.
+      placeholder: |
+        - https://… — renewal policy, effective YYYY-MM-DD
+        - https://… — fees, checked YYYY-MM-DD
+    validations:
+      required: true
+  - type: dropdown
+    id: activity-kind
+    attributes:
+      label: Activity type, if proposing an activity template
+      description: Optional. Choose the closest supported activity kind. The default category, hours, credit amount, and credit unit can also be described below.
+      options:
+        - Not an activity template
+        - Unknown
+        - Course
+        - Training
+        - Conference
+        - Learning path
+        - Lab
+        - Exam
+        - Workshop
+        - Webinar
+        - Publication
+        - Teaching
+        - Self-study
+        - Work experience
+        - Custom
+    validations:
+      required: false
+  - type: textarea
+    id: activity-defaults
+    attributes:
+      label: Activity defaults, if applicable
+      description: Optional. Suggest the default category, duration in hours, official credit amount and unit. Leave any unknown or irrelevant value blank.
+    validations:
+      required: false
+  - type: textarea
+    id: additional-information
+    attributes:
+      label: Additional information
+      description: Optional context, affected dates, or corrections. Do not include personal certification records or private documents.
+    validations:
+      required: false
+  - type: textarea
+    id: template-json
+    attributes:
+      label: Optional template JSON
+      description: Optional. You can leave this blank. If someone has prepared JSON, include one pack using the format described in templates/FORMAT.md. A maintainer will validate it.
+      render: json
+    validations:
+      required: false

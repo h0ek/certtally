@@ -1,0 +1,248 @@
+{
+  "schema_version": 2,
+  "generation": 2,
+  "issued_at": 1795737600,
+  "expires_at": 1803513600,
+  "entries": [
+    {
+      "id": "aws.cloud-practitioner",
+      "revision": 1,
+      "title": "AWS Certified Cloud Practitioner",
+      "provider": "Amazon Web Services",
+      "kind": "certification",
+      "sha256": "210b425658b14ed577ad63d80832e4af6e1f1e6829a3fdb227c4d36dec19f9ce"
+    },
+    {
+      "id": "aws.cloud-practitioner",
+      "revision": 2,
+      "title": "AWS Certified Cloud Practitioner",
+      "provider": "Amazon Web Services",
+      "kind": "certification",
+      "sha256": "bb9d029fa2be51702d3ed9518b9eef7c87a49f780d1de032e78c739e45839891"
+    },
+    {
+      "id": "cisco.associate",
+      "revision": 1,
+      "title": "Cisco Associate recertification program",
+      "provider": "Cisco",
+      "kind": "certification",
+      "sha256": "32c7389a58f3e073929f6c45cd043f8d43e02d2c30c7e458811dc48e091996cc"
+    },
+    {
+      "id": "comptia.a-plus",
+      "revision": 1,
+      "title": "CompTIA A+ ce",
+      "provider": "CompTIA",
+      "kind": "certification",
+      "sha256": "61f2229b4c3d8283c8914d65df5139ac5ff56cf6968749591ce13a85846057d5"
+    },
+    {
+      "id": "comptia.cysa-plus",
+      "revision": 1,
+      "title": "CompTIA CySA+ ce",
+      "provider": "CompTIA",
+      "kind": "certification",
+      "sha256": "73c5d62da7b356ca09512adb08ded86183c03f5374afbec652fa474ba9cb8028"
+    },
+    {
+      "id": "comptia.network-plus",
+      "revision": 1,
+      "title": "CompTIA Network+ ce",
+      "provider": "CompTIA",
+      "kind": "certification",
+      "sha256": "cec9d2279f20914848f73f495d4a4fea73839db6e1e1fa63a942407aa9a20e51"
+    },
+    {
+      "id": "comptia.pentest-plus",
+      "revision": 1,
+      "title": "CompTIA PenTest+ ce",
+      "provider": "CompTIA",
+      "kind": "certification",
+      "sha256": "8821b7a250bf2df80eed10d215035666f15f6fbaecff3053a36122ae3ea35197"
+    },
+    {
+      "id": "comptia.security-plus",
+      "revision": 1,
+      "title": "CompTIA Security+ ce",
+      "provider": "CompTIA",
+      "kind": "certification",
+      "sha256": "df54ceed6469ad912de24ed24a78f3948c747ce3e59f7f0485b58061c5d7b7a3"
+    },
+    {
+      "id": "comptia.securityx",
+      "revision": 1,
+      "title": "CompTIA SecurityX ce",
+      "provider": "CompTIA",
+      "kind": "certification",
+      "sha256": "145ec02cfb0c5a587d86b95ac8351f23489a20907389b30f54c35b629dafbb28"
+    },
+    {
+      "id": "eccouncil.ceh",
+      "revision": 1,
+      "title": "Certified Ethical Hacker (CEH)",
+      "provider": "EC-Council",
+      "kind": "certification",
+      "sha256": "cbffe85c0177b885fb89c2ab37a503a138e53344858303ec7200881eafb74aff"
+    },
+    {
+      "id": "giac.standard-renewal",
+      "revision": 1,
+      "title": "GIAC standard renewal program",
+      "provider": "GIAC",
+      "kind": "certification",
+      "sha256": "34893da2b4d9ba676ea87730c749d98f6de5d4ac1852069062f36aabdc240471"
+    },
+    {
+      "id": "isaca.cgeit",
+      "revision": 1,
+      "title": "CGEIT",
+      "provider": "ISACA",
+      "kind": "certification",
+      "sha256": "c8a10598817739d8cb2cf1fa3b64b91ec5ccfc444a1be6f1bec8bf9a598c8368"
+    },
+    {
+      "id": "isaca.cgeit",
+      "revision": 2,
+      "title": "CGEIT",
+      "provider": "ISACA",
+      "kind": "certification",
+      "sha256": "c82380b06ebb4cd2f31b763d049d3b577b3b19637b4658b946dcf4160f22542f"
+    },
+    {
+      "id": "isaca.cisa",
+      "revision": 1,
+      "title": "CISA",
+      "provider": "ISACA",
+      "kind": "certification",
+      "sha256": "4bb58587d88548e4d9b1ffe1c2aa2ba0efa79c9b25bdffe3c736e365905a1626"
+    },
+    {
+      "id": "isaca.cisa",
+      "revision": 2,
+      "title": "CISA",
+      "provider": "ISACA",
+      "kind": "certification",
+      "sha256": "a4ef32104c0b9172cd768926aaa0ef7497f268e1c7f29061aa64760a12a7c30c"
+    },
+    {
+      "id": "isaca.cisa",
+      "revision": 3,
+      "title": "CISA",
+      "provider": "ISACA",
+      "kind": "certification",
+      "sha256": "cb96786757d568aac87b542e9f638af30b81c3a55defea7d59bb7fd6a180833c"
+    },
+    {
+      "id": "isaca.cism",
+      "revision": 1,
+      "title": "CISM",
+      "provider": "ISACA",
+      "kind": "certification",
+      "sha256": "e391174538ed1eae7713fc6e2e23f899fd453773c54e1bb6113bcc1bdf990820"
+    },
+    {
+      "id": "isaca.cism",
+      "revision": 2,
+      "title": "CISM",
+      "provider": "ISACA",
+      "kind": "certification",
+      "sha256": "61c401ed1bc9b94fe4492a9ddf249ea04b4daabf2ecf259071bbba5aa97fb707"
+    },
+    {
+      "id": "isaca.cism",
+      "revision": 3,
+      "title": "CISM",
+      "provider": "ISACA",
+      "kind": "certification",
+      "sha256": "f304c5c8a3e548f15fbeacf7e58c727e22cc02535158d8dade0bbd39054a58c0"
+    },
+    {
+      "id": "isaca.crisc",
+      "revision": 1,
+      "title": "CRISC",
+      "provider": "ISACA",
+      "kind": "certification",
+      "sha256": "87304ae0368f27551cb91a138ab565c96bb74e3ff64d8cceb0e90c79b5941ffd"
+    },
+    {
+      "id": "isaca.crisc",
+      "revision": 2,
+      "title": "CRISC",
+      "provider": "ISACA",
+      "kind": "certification",
+      "sha256": "255251d812dc2bcd8edddefd8f2a3056059a9a19e24e9ebc1fb5ce59c3923780"
+    },
+    {
+      "id": "isc2.cc",
+      "revision": 1,
+      "title": "Certified in Cybersecurity (CC)",
+      "provider": "ISC2",
+      "kind": "certification",
+      "sha256": "80caf3339dace454432d9bbfe766cf59368b6bd548c62c028bfb3c0da3f7670b"
+    },
+    {
+      "id": "isc2.ccsp",
+      "revision": 1,
+      "title": "CCSP",
+      "provider": "ISC2",
+      "kind": "certification",
+      "sha256": "0c9bdb60d1e2e84eab6900397ab44deef67fe53bc290d214e1d2cbd929004256"
+    },
+    {
+      "id": "isc2.cgrc",
+      "revision": 1,
+      "title": "CGRC",
+      "provider": "ISC2",
+      "kind": "certification",
+      "sha256": "f6d002c58f7684f8b47297d32daea603c0f2206f8e22d8180ee8e3842e87238c"
+    },
+    {
+      "id": "isc2.cissp",
+      "revision": 1,
+      "title": "CISSP",
+      "provider": "ISC2",
+      "kind": "certification",
+      "sha256": "07318e9dab63bb2d9c961c91f7bb3bbf571088e4db70bbb5c6a7c32ce0c1641d"
+    },
+    {
+      "id": "isc2.csslp",
+      "revision": 1,
+      "title": "CSSLP",
+      "provider": "ISC2",
+      "kind": "certification",
+      "sha256": "def14f98d0ec1da27b355cca43126b1b6f6ffcc640bf897f154a86e97b5d5729"
+    },
+    {
+      "id": "isc2.sscp",
+      "revision": 1,
+      "title": "SSCP",
+      "provider": "ISC2",
+      "kind": "certification",
+      "sha256": "f9bf3350e171152c1fc21b63f9cfea75e6be3cdeaf9afc07381b81a075ecc3dd"
+    },
+    {
+      "id": "microsoft.fundamentals",
+      "revision": 1,
+      "title": "Microsoft Fundamentals certification",
+      "provider": "Microsoft",
+      "kind": "certification",
+      "sha256": "e05be266f701ebc26a927566f2eb2d4890e8c5ee5900de9568d8b2a624c23a81"
+    },
+    {
+      "id": "microsoft.role-based-renewal",
+      "revision": 1,
+      "title": "Microsoft role-based or specialty certification",
+      "provider": "Microsoft",
+      "kind": "certification",
+      "sha256": "a200d5711755fef8e6cb012133fb43cb3416c75a4e107542a465ca5318d29507"
+    },
+    {
+      "id": "mile2.cisso",
+      "revision": 1,
+      "title": "Mile2 Certified Information Systems Security Officer",
+      "provider": "Mile2",
+      "kind": "certification",
+      "sha256": "deb04d4762b5fb329f3818ce0d8a6e4ab119645b4c6a392f7a07cc9ad38ac479"
+    }
+  ]
+}

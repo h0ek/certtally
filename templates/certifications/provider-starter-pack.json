@@ -1,0 +1,1935 @@
+{
+  "schema_version": 2,
+  "templates": [
+    {
+      "id": "giac.standard-renewal",
+      "revision": 1,
+      "title": "GIAC standard renewal program",
+      "provider": "GIAC",
+      "effective_on": null,
+      "sources": [
+        {
+          "url": "https://www.giac.org/knowledge-base/renewal",
+          "verified_on": "2026-11-25"
+        },
+        {
+          "url": "https://www.giac.org/knowledge-base/other-accredited",
+          "verified_on": "2026-11-25"
+        },
+        {
+          "url": "https://www.giac.org/renewal/how-to-renew",
+          "verified_on": "2026-11-25"
+        }
+      ],
+      "description": "Public policy reference. Confirm current rules and your individual renewal dates before use.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 48,
+          "credit_unit": "CPE",
+          "cycle_minimum_milli": 36000,
+          "annual_minimum_milli": null,
+          "annual_period": "unknown",
+          "fee_cadence": "per_cycle",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "conditional",
+        "renewal_anchor": "previous_expiry",
+        "fee_options": [
+          {
+            "condition": "First renewal",
+            "amount": {
+              "minor_units": 49900,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Additional renewal registration within two years of first renewal",
+            "amount": {
+              "minor_units": 24900,
+              "currency": "USD",
+              "exponent": 2
+            }
+          }
+        ],
+        "routes": [
+          {
+            "kind": "credits",
+            "description": "Collect qualifying CPE and pay the applicable maintenance fee."
+          },
+          {
+            "kind": "exam",
+            "description": "Pass the renewal exam and pay the applicable maintenance fee."
+          }
+        ],
+        "notes": [
+          "A qualifying newly earned ANAB ISO/IEC 17024 accredited certification may be eligible for credit; renewal of an existing credential is not eligible in that category. Confirm limits and evidence with GIAC."
+        ]
+      }
+    },
+    {
+      "id": "isc2.cissp",
+      "revision": 1,
+      "title": "CISSP",
+      "provider": "ISC2",
+      "effective_on": null,
+      "sources": [
+        {
+          "url": "https://www.isc2.org/landing/cissp-one-constant",
+          "verified_on": "2026-11-25"
+        },
+        {
+          "url": "https://www.isc2.org/policies-procedures/amfs-overview",
+          "verified_on": "2026-11-25"
+        },
+        {
+          "url": "https://www.isc2.org/policies-procedures/member-policies",
+          "verified_on": "2026-11-25"
+        }
+      ],
+      "description": "Public policy reference. Confirm current rules and your individual renewal dates before use.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": "CPE",
+          "cycle_minimum_milli": 120000,
+          "annual_minimum_milli": null,
+          "annual_period": "unknown",
+          "fee_cadence": "annual",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "membership",
+        "renewal_anchor": "unknown",
+        "fee_options": [
+          {
+            "condition": "Standard certified member annual maintenance fee; shared across eligible certifications",
+            "amount": {
+              "minor_units": 13500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          }
+        ],
+        "routes": [
+          {
+            "kind": "credits",
+            "description": "Meet the CPE requirements and maintain membership."
+          }
+        ],
+        "notes": [
+          "Confirm Group A and Group B requirements and concentration rules. Do not charge the shared fee once for each credential."
+        ]
+      }
+    },
+    {
+      "id": "isaca.cisa",
+      "revision": 1,
+      "title": "CISA",
+      "provider": "ISACA",
+      "effective_on": null,
+      "sources": [
+        {
+          "url": "https://www.isaca.org/en/credentialing/cisa/maintain-cisa-certification",
+          "verified_on": "2026-11-25"
+        },
+        {
+          "url": "https://www.isaca.org/credentialing/how-to-earn-cpe",
+          "verified_on": "2026-11-25"
+        }
+      ],
+      "description": "Public policy reference. Confirm current rules and your individual renewal dates before use.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": "CPE",
+          "cycle_minimum_milli": 120000,
+          "annual_minimum_milli": 20000,
+          "annual_period": "calendar_year",
+          "fee_cadence": "annual",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "conditional",
+        "renewal_anchor": "calendar_period",
+        "fee_options": [
+          {
+            "condition": "ISACA member maintenance fee",
+            "amount": {
+              "minor_units": 4500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Non-member maintenance fee",
+            "amount": {
+              "minor_units": 8500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          }
+        ],
+        "routes": [
+          {
+            "kind": "credits",
+            "description": "Meet annual and three-year relevant CPE requirements and pay maintenance fee."
+          }
+        ],
+        "notes": [
+          "Confirm first reporting year, actual cycle boundaries and any additional certification discounts. ISACA has announced a revised CPE policy effective 2027-01-01; verify applicable revision before use."
+        ]
+      }
+    },
+    {
+      "id": "isaca.cism",
+      "revision": 1,
+      "title": "CISM",
+      "provider": "ISACA",
+      "effective_on": null,
+      "sources": [
+        {
+          "url": "https://www.isaca.org/en/credentialing/cism/maintain-cism-certification",
+          "verified_on": "2026-11-25"
+        },
+        {
+          "url": "https://www.isaca.org/credentialing/how-to-earn-cpe",
+          "verified_on": "2026-11-25"
+        }
+      ],
+      "description": "Public policy reference. Confirm current rules and your individual renewal dates before use.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": "CPE",
+          "cycle_minimum_milli": 120000,
+          "annual_minimum_milli": 20000,
+          "annual_period": "calendar_year",
+          "fee_cadence": "annual",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "conditional",
+        "renewal_anchor": "calendar_period",
+        "fee_options": [
+          {
+            "condition": "ISACA member maintenance fee",
+            "amount": {
+              "minor_units": 4500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Non-member maintenance fee",
+            "amount": {
+              "minor_units": 8500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          }
+        ],
+        "routes": [
+          {
+            "kind": "credits",
+            "description": "Meet annual and three-year relevant CPE requirements and pay maintenance fee."
+          }
+        ],
+        "notes": [
+          "Confirm first reporting year, actual cycle boundaries and any additional certification discounts. ISACA has announced a revised CPE policy effective 2027-01-01; verify applicable revision before use."
+        ]
+      }
+    },
+    {
+      "id": "cisco.associate",
+      "revision": 1,
+      "title": "Cisco Associate recertification program",
+      "provider": "Cisco",
+      "effective_on": null,
+      "sources": [
+        {
+          "url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/recertification/index.html",
+          "verified_on": "2026-11-25"
+        },
+        {
+          "url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/policies.html",
+          "verified_on": "2026-11-25"
+        },
+        {
+          "url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/continuing-education/policies.html",
+          "verified_on": "2026-11-25"
+        }
+      ],
+      "description": "Public policy reference. Confirm current rules and your individual renewal dates before use.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": "CE",
+          "cycle_minimum_milli": 30000,
+          "annual_minimum_milli": null,
+          "annual_period": "unknown",
+          "fee_cadence": "unknown",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "unknown",
+        "renewal_anchor": "completion_date",
+        "fee_options": [],
+        "routes": [
+          {
+            "kind": "credits",
+            "description": "Earn eligible Cisco Continuing Education credits."
+          },
+          {
+            "kind": "exam",
+            "description": "Pass an eligible exam under Cisco recertification policy."
+          }
+        ],
+        "notes": [
+          "Not all training is eligible. Confirm the specific certification and track; this is a program reference, not an individual credential."
+        ]
+      }
+    },
+    {
+      "id": "eccouncil.ceh",
+      "revision": 1,
+      "title": "Certified Ethical Hacker (CEH)",
+      "provider": "EC-Council",
+      "effective_on": null,
+      "sources": [
+        {
+          "url": "https://eccouncil.zendesk.com/hc/en-us/articles/205340096-My-certification-is-on-the-CPE-scheme-list-can-I-pay-the-CE-fee-and-have-my-certification-renewed",
+          "verified_on": "2026-11-25"
+        },
+        {
+          "url": "https://eccouncil.zendesk.com/hc/en-us/articles/206971906-What-is-EC-Council-Continuing-Education-Fees",
+          "verified_on": "2026-11-25"
+        },
+        {
+          "url": "https://www.eccouncil.org/train-certify/certified-ethical-hacker-ceh/",
+          "verified_on": "2026-11-25"
+        }
+      ],
+      "description": "Public policy reference. Confirm current rules and your individual renewal dates before use.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": "ECE",
+          "cycle_minimum_milli": 120000,
+          "annual_minimum_milli": null,
+          "annual_period": "unknown",
+          "fee_cadence": "annual",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "conditional",
+        "renewal_anchor": "unknown",
+        "fee_options": [
+          {
+            "condition": "Standard ECE certification fee category; verify combined holdings and exceptions",
+            "amount": {
+              "minor_units": 8000,
+              "currency": "USD",
+              "exponent": 2
+            }
+          }
+        ],
+        "routes": [
+          {
+            "kind": "credits",
+            "description": "Submit qualifying continuing education credits and maintain applicable fees."
+          }
+        ],
+        "notes": [
+          "Confirm ECE cycle separately from annual credential expiry or fee dates. Other EC-Council credentials may have different fees."
+        ]
+      }
+    },
+    {
+      "id": "isc2.cc",
+      "revision": 1,
+      "title": "Certified in Cybersecurity (CC)",
+      "provider": "ISC2",
+      "effective_on": null,
+      "sources": [
+        {
+          "url": "https://www.isc2.org/policies-procedures/member-policies",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.isc2.org/policies-procedures/amfs-overview",
+          "verified_on": "2026-11-27"
+        }
+      ],
+      "description": "Public policy reference. Confirm individual cycle dates, eligible activities and applicable membership fees.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": "CPE",
+          "cycle_minimum_milli": 45000,
+          "annual_minimum_milli": null,
+          "annual_period": "unknown",
+          "fee_cadence": "annual",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "membership",
+        "renewal_anchor": "unknown",
+        "fee_options": [
+          {
+            "condition": "Member holding only CC",
+            "amount": {
+              "minor_units": 5000,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Member also holding a higher ISC2 certification",
+            "amount": {
+              "minor_units": 13500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          }
+        ],
+        "routes": [
+          {
+            "kind": "credits",
+            "description": "Meet the three-year CPE requirements and maintain membership."
+          }
+        ],
+        "notes": [
+          "Group A: at least 45 CPE; remaining 0 may be Group A or B. Annual targets are recommendations, not mandatory annual minima.",
+          "Verify the applicable grace-period rules and individual dates with ISC2. Shared AMF is charged once; taxes may apply."
+        ]
+      }
+    },
+    {
+      "id": "isc2.sscp",
+      "revision": 1,
+      "title": "SSCP",
+      "provider": "ISC2",
+      "effective_on": null,
+      "sources": [
+        {
+          "url": "https://www.isc2.org/policies-procedures/member-policies",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.isc2.org/policies-procedures/amfs-overview",
+          "verified_on": "2026-11-27"
+        }
+      ],
+      "description": "Public policy reference. Confirm individual cycle dates, eligible activities and applicable membership fees.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": "CPE",
+          "cycle_minimum_milli": 60000,
+          "annual_minimum_milli": null,
+          "annual_period": "unknown",
+          "fee_cadence": "annual",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "membership",
+        "renewal_anchor": "unknown",
+        "fee_options": [
+          {
+            "condition": "Standard certified member annual maintenance fee; shared across eligible certifications",
+            "amount": {
+              "minor_units": 13500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          }
+        ],
+        "routes": [
+          {
+            "kind": "credits",
+            "description": "Meet the three-year CPE requirements and maintain membership."
+          }
+        ],
+        "notes": [
+          "Group A: at least 45 CPE; remaining 15 may be Group A or B. Annual targets are recommendations, not mandatory annual minima.",
+          "Verify the applicable grace-period rules and individual dates with ISC2. Shared AMF is charged once; taxes may apply."
+        ]
+      }
+    },
+    {
+      "id": "isc2.cgrc",
+      "revision": 1,
+      "title": "CGRC",
+      "provider": "ISC2",
+      "effective_on": null,
+      "sources": [
+        {
+          "url": "https://www.isc2.org/policies-procedures/member-policies",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.isc2.org/policies-procedures/amfs-overview",
+          "verified_on": "2026-11-27"
+        }
+      ],
+      "description": "Public policy reference. Confirm individual cycle dates, eligible activities and applicable membership fees.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": "CPE",
+          "cycle_minimum_milli": 60000,
+          "annual_minimum_milli": null,
+          "annual_period": "unknown",
+          "fee_cadence": "annual",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "membership",
+        "renewal_anchor": "unknown",
+        "fee_options": [
+          {
+            "condition": "Standard certified member annual maintenance fee; shared across eligible certifications",
+            "amount": {
+              "minor_units": 13500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          }
+        ],
+        "routes": [
+          {
+            "kind": "credits",
+            "description": "Meet the three-year CPE requirements and maintain membership."
+          }
+        ],
+        "notes": [
+          "Group A: at least 45 CPE; remaining 15 may be Group A or B. Annual targets are recommendations, not mandatory annual minima.",
+          "Verify the applicable grace-period rules and individual dates with ISC2. Shared AMF is charged once; taxes may apply."
+        ]
+      }
+    },
+    {
+      "id": "isc2.ccsp",
+      "revision": 1,
+      "title": "CCSP",
+      "provider": "ISC2",
+      "effective_on": null,
+      "sources": [
+        {
+          "url": "https://www.isc2.org/policies-procedures/member-policies",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.isc2.org/policies-procedures/amfs-overview",
+          "verified_on": "2026-11-27"
+        }
+      ],
+      "description": "Public policy reference. Confirm individual cycle dates, eligible activities and applicable membership fees.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": "CPE",
+          "cycle_minimum_milli": 90000,
+          "annual_minimum_milli": null,
+          "annual_period": "unknown",
+          "fee_cadence": "annual",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "membership",
+        "renewal_anchor": "unknown",
+        "fee_options": [
+          {
+            "condition": "Standard certified member annual maintenance fee; shared across eligible certifications",
+            "amount": {
+              "minor_units": 13500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          }
+        ],
+        "routes": [
+          {
+            "kind": "credits",
+            "description": "Meet the three-year CPE requirements and maintain membership."
+          }
+        ],
+        "notes": [
+          "Group A: at least 60 CPE; remaining 30 may be Group A or B. Annual targets are recommendations, not mandatory annual minima.",
+          "Verify the applicable grace-period rules and individual dates with ISC2. Shared AMF is charged once; taxes may apply."
+        ]
+      }
+    },
+    {
+      "id": "isc2.csslp",
+      "revision": 1,
+      "title": "CSSLP",
+      "provider": "ISC2",
+      "effective_on": null,
+      "sources": [
+        {
+          "url": "https://www.isc2.org/policies-procedures/member-policies",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.isc2.org/policies-procedures/amfs-overview",
+          "verified_on": "2026-11-27"
+        }
+      ],
+      "description": "Public policy reference. Confirm individual cycle dates, eligible activities and applicable membership fees.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": "CPE",
+          "cycle_minimum_milli": 90000,
+          "annual_minimum_milli": null,
+          "annual_period": "unknown",
+          "fee_cadence": "annual",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "membership",
+        "renewal_anchor": "unknown",
+        "fee_options": [
+          {
+            "condition": "Standard certified member annual maintenance fee; shared across eligible certifications",
+            "amount": {
+              "minor_units": 13500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          }
+        ],
+        "routes": [
+          {
+            "kind": "credits",
+            "description": "Meet the three-year CPE requirements and maintain membership."
+          }
+        ],
+        "notes": [
+          "Group A: at least 60 CPE; remaining 30 may be Group A or B. Annual targets are recommendations, not mandatory annual minima.",
+          "Verify the applicable grace-period rules and individual dates with ISC2. Shared AMF is charged once; taxes may apply."
+        ]
+      }
+    },
+    {
+      "id": "microsoft.role-based-renewal",
+      "revision": 1,
+      "title": "Microsoft role-based or specialty certification",
+      "provider": "Microsoft",
+      "effective_on": null,
+      "sources": [
+        {
+          "url": "https://learn.microsoft.com/en-us/credentials/certifications/renew-your-microsoft-certification",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/credentials/support/credential-expiration-policy",
+          "verified_on": "2026-11-27"
+        }
+      ],
+      "description": "Generic policy for eligible associate, expert and specialty credentials; confirm the individual credential in Microsoft Learn.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 12,
+          "credit_unit": null,
+          "cycle_minimum_milli": null,
+          "annual_minimum_milli": null,
+          "annual_period": "unknown",
+          "fee_cadence": "none",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "none",
+        "renewal_anchor": "previous_expiry",
+        "fee_options": [],
+        "routes": [
+          {
+            "kind": "exam",
+            "description": "Pass the free online renewal assessment within the six-month eligibility window before expiration."
+          }
+        ],
+        "notes": [
+          "No CPE accumulation is required for this renewal path. The current model represents this as a non-credit renewal route; do not treat an unknown credit target as a failure. Expired certifications may require re-earning the credential."
+        ]
+      }
+    },
+    {
+      "id": "isaca.cisa",
+      "revision": 2,
+      "title": "CISA",
+      "provider": "ISACA",
+      "effective_on": null,
+      "sources": [
+        {
+          "url": "https://www.isaca.org/en/credentialing/cisa/maintain-cisa-certification",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.isaca.org/credentialing/how-to-earn-cpe",
+          "verified_on": "2026-11-25"
+        }
+      ],
+      "description": "Public policy reference. Confirm current rules and your individual renewal dates before use.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": "CPE",
+          "cycle_minimum_milli": 120000,
+          "annual_minimum_milli": 20000,
+          "annual_period": "calendar_year",
+          "fee_cadence": "annual",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "conditional",
+        "renewal_anchor": "calendar_period",
+        "fee_options": [
+          {
+            "condition": "ISACA member maintenance fee",
+            "amount": {
+              "minor_units": 4500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Non-member maintenance fee",
+            "amount": {
+              "minor_units": 8500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Member, third or subsequent certification on the ISACA invoice",
+            "amount": {
+              "minor_units": 2500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Non-member, third or subsequent certification on the ISACA invoice",
+            "amount": {
+              "minor_units": 5000,
+              "currency": "USD",
+              "exponent": 2
+            }
+          }
+        ],
+        "routes": [
+          {
+            "kind": "credits",
+            "description": "Meet annual and three-year relevant CPE requirements and pay maintenance fee."
+          }
+        ],
+        "notes": [
+          "Confirm the reporting period and order of certifications on your ISACA invoice. New CPE classification takes effect on 1 January 2027."
+        ]
+      }
+    },
+    {
+      "id": "isaca.cisa",
+      "revision": 3,
+      "title": "CISA",
+      "provider": "ISACA",
+      "effective_on": "2027-01-01",
+      "sources": [
+        {
+          "url": "https://www.isaca.org/en/credentialing/cisa/maintain-cisa-certification",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.isaca.org/credentialing/how-to-earn-cpe",
+          "verified_on": "2026-11-25"
+        },
+        {
+          "url": "https://www.isaca.org/credentialing/cpe-2027",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/general/cpe_policy.pdf",
+          "verified_on": "2026-11-27"
+        }
+      ],
+      "description": "Public policy reference. Confirm current rules and your individual renewal dates before use.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": "CPE",
+          "cycle_minimum_milli": 120000,
+          "annual_minimum_milli": 20000,
+          "annual_period": "calendar_year",
+          "fee_cadence": "annual",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "conditional",
+        "renewal_anchor": "calendar_period",
+        "fee_options": [
+          {
+            "condition": "ISACA member maintenance fee",
+            "amount": {
+              "minor_units": 4500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Non-member maintenance fee",
+            "amount": {
+              "minor_units": 8500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Member, third or subsequent certification on the ISACA invoice",
+            "amount": {
+              "minor_units": 2500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Non-member, third or subsequent certification on the ISACA invoice",
+            "amount": {
+              "minor_units": 5000,
+              "currency": "USD",
+              "exponent": 2
+            }
+          }
+        ],
+        "routes": [
+          {
+            "kind": "credits",
+            "description": "Meet annual and three-year relevant CPE requirements and pay maintenance fee."
+          }
+        ],
+        "notes": [
+          "From January 2027, record at least 20 CPE aligned with this certification exam content outline (ECO) per calendar year and at least 90 during the three-year period. Up to 30 other professional development CPE count toward the 120 total. Confirm reporting dates on your ISACA statement."
+        ]
+      }
+    },
+    {
+      "id": "isaca.cism",
+      "revision": 2,
+      "title": "CISM",
+      "provider": "ISACA",
+      "effective_on": null,
+      "sources": [
+        {
+          "url": "https://www.isaca.org/en/credentialing/cism/maintain-cism-certification",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.isaca.org/credentialing/how-to-earn-cpe",
+          "verified_on": "2026-11-25"
+        }
+      ],
+      "description": "Public policy reference. Confirm current rules and your individual renewal dates before use.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": "CPE",
+          "cycle_minimum_milli": 120000,
+          "annual_minimum_milli": 20000,
+          "annual_period": "calendar_year",
+          "fee_cadence": "annual",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "conditional",
+        "renewal_anchor": "calendar_period",
+        "fee_options": [
+          {
+            "condition": "ISACA member maintenance fee",
+            "amount": {
+              "minor_units": 4500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Non-member maintenance fee",
+            "amount": {
+              "minor_units": 8500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Member, third or subsequent certification on the ISACA invoice",
+            "amount": {
+              "minor_units": 2500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Non-member, third or subsequent certification on the ISACA invoice",
+            "amount": {
+              "minor_units": 5000,
+              "currency": "USD",
+              "exponent": 2
+            }
+          }
+        ],
+        "routes": [
+          {
+            "kind": "credits",
+            "description": "Meet annual and three-year relevant CPE requirements and pay maintenance fee."
+          }
+        ],
+        "notes": [
+          "Confirm the reporting period and order of certifications on your ISACA invoice. New CPE classification takes effect on 1 January 2027."
+        ]
+      }
+    },
+    {
+      "id": "isaca.cism",
+      "revision": 3,
+      "title": "CISM",
+      "provider": "ISACA",
+      "effective_on": "2027-01-01",
+      "sources": [
+        {
+          "url": "https://www.isaca.org/en/credentialing/cism/maintain-cism-certification",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.isaca.org/credentialing/how-to-earn-cpe",
+          "verified_on": "2026-11-25"
+        },
+        {
+          "url": "https://www.isaca.org/credentialing/cpe-2027",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/general/cpe_policy.pdf",
+          "verified_on": "2026-11-27"
+        }
+      ],
+      "description": "Public policy reference. Confirm current rules and your individual renewal dates before use.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": "CPE",
+          "cycle_minimum_milli": 120000,
+          "annual_minimum_milli": 20000,
+          "annual_period": "calendar_year",
+          "fee_cadence": "annual",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "conditional",
+        "renewal_anchor": "calendar_period",
+        "fee_options": [
+          {
+            "condition": "ISACA member maintenance fee",
+            "amount": {
+              "minor_units": 4500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Non-member maintenance fee",
+            "amount": {
+              "minor_units": 8500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Member, third or subsequent certification on the ISACA invoice",
+            "amount": {
+              "minor_units": 2500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Non-member, third or subsequent certification on the ISACA invoice",
+            "amount": {
+              "minor_units": 5000,
+              "currency": "USD",
+              "exponent": 2
+            }
+          }
+        ],
+        "routes": [
+          {
+            "kind": "credits",
+            "description": "Meet annual and three-year relevant CPE requirements and pay maintenance fee."
+          }
+        ],
+        "notes": [
+          "From January 2027, record at least 20 CPE aligned with this certification exam content outline (ECO) per calendar year and at least 90 during the three-year period. Up to 30 other professional development CPE count toward the 120 total. Confirm reporting dates on your ISACA statement."
+        ]
+      }
+    },
+    {
+      "id": "aws.cloud-practitioner",
+      "revision": 1,
+      "title": "AWS Certified Cloud Practitioner",
+      "provider": "Amazon Web Services",
+      "effective_on": null,
+      "sources": [
+        {
+          "url": "https://aws.amazon.com/certification/recertification/",
+          "verified_on": "2026-11-27"
+        }
+      ],
+      "description": "Three-year certification. Record the renewal or maintenance route confirmed by AWS.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": null,
+          "cycle_minimum_milli": null,
+          "annual_minimum_milli": null,
+          "annual_period": "unknown",
+          "fee_cadence": "unknown",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "conditional",
+        "renewal_anchor": "unknown",
+        "fee_options": [],
+        "routes": [
+          {
+            "kind": "exam",
+            "description": "Pass the Cloud Practitioner exam or an eligible Associate or Professional exam for three years."
+          },
+          {
+            "kind": "course",
+            "description": "Complete AWS Cloud Quest: Recertify Cloud Practitioner during the last six months for three years."
+          },
+          {
+            "kind": "other",
+            "description": "If AWS offers maintenance for your active certification, complete the applicable activities in the final 90 days for one year. Check the required Skill Builder subscription."
+          }
+        ],
+        "notes": [
+          "AWS measures the new term from completion. Select the expiration shown for the specific route."
+        ]
+      }
+    },
+    {
+      "id": "aws.cloud-practitioner",
+      "revision": 2,
+      "title": "AWS Certified Cloud Practitioner",
+      "provider": "Amazon Web Services",
+      "effective_on": null,
+      "sources": [
+        {
+          "url": "https://aws.amazon.com/certification/recertification/",
+          "verified_on": "2026-11-28"
+        }
+      ],
+      "description": "Three-year certification. Record the renewal confirmed by AWS.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": null,
+          "cycle_minimum_milli": null,
+          "annual_minimum_milli": null,
+          "annual_period": "unknown",
+          "fee_cadence": "unknown",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "conditional",
+        "renewal_anchor": "unknown",
+        "fee_options": [],
+        "routes": [
+          {
+            "kind": "exam",
+            "description": "Pass the latest Cloud Practitioner exam or any Associate-level or Professional-level exam while active for three years."
+          },
+          {
+            "kind": "course",
+            "description": "Complete the free AWS Cloud Quest: Recertify Cloud Practitioner when the credential is within six months of expiry for three years."
+          }
+        ],
+        "notes": [
+          "AWS measures the new term from completion. Confirm the new expiration in your AWS Certification Account."
+        ]
+      }
+    },
+    {
+      "id": "comptia.a-plus",
+      "revision": 1,
+      "title": "CompTIA A+ ce",
+      "provider": "CompTIA",
+      "effective_on": null,
+      "sources": [
+        {
+          "url": "https://www.comptia.org/en-us/resources/ce/learn/earn-continuing-education-units-ceus/",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.comptia.org/en-us/resources/ce/learn/continuing-education-renewal-fees/",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.comptia.org/en-us/resources/ce/learn/renewing-multiple-certifications/",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.comptia.org/en-us/resources/ce/choose/renew-with-a-single-activity/earn-a-higher-level-comptia-certification/",
+          "verified_on": "2026-11-27"
+        }
+      ],
+      "description": "Continuing Education (CE) credential. Check your certification edition and the renewal shown in your CompTIA account.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": "CEU",
+          "cycle_minimum_milli": 20000,
+          "annual_minimum_milli": null,
+          "annual_period": "unknown",
+          "fee_cadence": "per_cycle",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "conditional",
+        "renewal_anchor": "unknown",
+        "fee_options": [
+          {
+            "condition": "Total CE fee for the three-year cycle when using the paid CEU route",
+            "amount": {
+              "minor_units": 7500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Qualifying full-renewal route with CE fees waived by CompTIA",
+            "amount": {
+              "minor_units": 0,
+              "currency": "USD",
+              "exponent": 2
+            }
+          }
+        ],
+        "routes": [
+          {
+            "kind": "credits",
+            "description": "Submit eligible CEUs earned during this cycle. Check the exam objectives and documentation."
+          },
+          {
+            "kind": "higher_credential",
+            "description": "Review the applicable higher-credential matrix and confirm which active lower credentials were renewed."
+          }
+        ],
+        "notes": [
+          "Select the highest applicable intent level in your CompTIA account. Earning and renewing a higher credential can have different effects. Verify each individual outcome before recording a renewal."
+        ]
+      }
+    },
+    {
+      "id": "comptia.network-plus",
+      "revision": 1,
+      "title": "CompTIA Network+ ce",
+      "provider": "CompTIA",
+      "effective_on": null,
+      "sources": [
+        {
+          "url": "https://www.comptia.org/en-us/resources/ce/learn/earn-continuing-education-units-ceus/",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.comptia.org/en-us/resources/ce/learn/continuing-education-renewal-fees/",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.comptia.org/en-us/resources/ce/learn/renewing-multiple-certifications/",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.comptia.org/en-us/resources/ce/choose/renew-with-a-single-activity/earn-a-higher-level-comptia-certification/",
+          "verified_on": "2026-11-27"
+        }
+      ],
+      "description": "Continuing Education (CE) credential. Check your certification edition and the renewal shown in your CompTIA account.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": "CEU",
+          "cycle_minimum_milli": 30000,
+          "annual_minimum_milli": null,
+          "annual_period": "unknown",
+          "fee_cadence": "per_cycle",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "conditional",
+        "renewal_anchor": "unknown",
+        "fee_options": [
+          {
+            "condition": "Total CE fee for the three-year cycle when using the paid CEU route",
+            "amount": {
+              "minor_units": 15000,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Qualifying full-renewal route with CE fees waived by CompTIA",
+            "amount": {
+              "minor_units": 0,
+              "currency": "USD",
+              "exponent": 2
+            }
+          }
+        ],
+        "routes": [
+          {
+            "kind": "credits",
+            "description": "Submit eligible CEUs earned during this cycle. Check the exam objectives and documentation."
+          },
+          {
+            "kind": "higher_credential",
+            "description": "Review the applicable higher-credential matrix and confirm which active lower credentials were renewed."
+          }
+        ],
+        "notes": [
+          "Select the highest applicable intent level in your CompTIA account. Earning and renewing a higher credential can have different effects. Verify each individual outcome before recording a renewal."
+        ]
+      }
+    },
+    {
+      "id": "comptia.security-plus",
+      "revision": 1,
+      "title": "CompTIA Security+ ce",
+      "provider": "CompTIA",
+      "effective_on": null,
+      "sources": [
+        {
+          "url": "https://www.comptia.org/en-us/resources/ce/learn/earn-continuing-education-units-ceus/",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.comptia.org/en-us/resources/ce/learn/continuing-education-renewal-fees/",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.comptia.org/en-us/resources/ce/learn/renewing-multiple-certifications/",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.comptia.org/en-us/resources/ce/choose/renew-with-a-single-activity/earn-a-higher-level-comptia-certification/",
+          "verified_on": "2026-11-27"
+        }
+      ],
+      "description": "Continuing Education (CE) credential. Check your certification edition and the renewal shown in your CompTIA account.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": "CEU",
+          "cycle_minimum_milli": 50000,
+          "annual_minimum_milli": null,
+          "annual_period": "unknown",
+          "fee_cadence": "per_cycle",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "conditional",
+        "renewal_anchor": "unknown",
+        "fee_options": [
+          {
+            "condition": "Total CE fee for the three-year cycle when using the paid CEU route",
+            "amount": {
+              "minor_units": 15000,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Qualifying full-renewal route with CE fees waived by CompTIA",
+            "amount": {
+              "minor_units": 0,
+              "currency": "USD",
+              "exponent": 2
+            }
+          }
+        ],
+        "routes": [
+          {
+            "kind": "credits",
+            "description": "Submit eligible CEUs earned during this cycle. Check the exam objectives and documentation."
+          },
+          {
+            "kind": "higher_credential",
+            "description": "Review the applicable higher-credential matrix and confirm which active lower credentials were renewed."
+          }
+        ],
+        "notes": [
+          "Select the highest applicable intent level in your CompTIA account. Earning and renewing a higher credential can have different effects. Verify each individual outcome before recording a renewal."
+        ]
+      }
+    },
+    {
+      "id": "comptia.cysa-plus",
+      "revision": 1,
+      "title": "CompTIA CySA+ ce",
+      "provider": "CompTIA",
+      "effective_on": null,
+      "sources": [
+        {
+          "url": "https://www.comptia.org/en-us/resources/ce/learn/earn-continuing-education-units-ceus/",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.comptia.org/en-us/resources/ce/learn/continuing-education-renewal-fees/",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.comptia.org/en-us/resources/ce/learn/renewing-multiple-certifications/",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.comptia.org/en-us/resources/ce/choose/renew-with-a-single-activity/earn-a-higher-level-comptia-certification/",
+          "verified_on": "2026-11-27"
+        }
+      ],
+      "description": "Continuing Education (CE) credential. Check your certification edition and the renewal shown in your CompTIA account.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": "CEU",
+          "cycle_minimum_milli": 60000,
+          "annual_minimum_milli": null,
+          "annual_period": "unknown",
+          "fee_cadence": "per_cycle",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "conditional",
+        "renewal_anchor": "unknown",
+        "fee_options": [
+          {
+            "condition": "Total CE fee for the three-year cycle when using the paid CEU route",
+            "amount": {
+              "minor_units": 15000,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Qualifying full-renewal route with CE fees waived by CompTIA",
+            "amount": {
+              "minor_units": 0,
+              "currency": "USD",
+              "exponent": 2
+            }
+          }
+        ],
+        "routes": [
+          {
+            "kind": "credits",
+            "description": "Submit eligible CEUs earned during this cycle. Check the exam objectives and documentation."
+          },
+          {
+            "kind": "higher_credential",
+            "description": "Review the applicable higher-credential matrix and confirm which active lower credentials were renewed."
+          }
+        ],
+        "notes": [
+          "Select the highest applicable intent level in your CompTIA account. Earning and renewing a higher credential can have different effects. Verify each individual outcome before recording a renewal."
+        ]
+      }
+    },
+    {
+      "id": "comptia.pentest-plus",
+      "revision": 1,
+      "title": "CompTIA PenTest+ ce",
+      "provider": "CompTIA",
+      "effective_on": null,
+      "sources": [
+        {
+          "url": "https://www.comptia.org/en-us/resources/ce/learn/earn-continuing-education-units-ceus/",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.comptia.org/en-us/resources/ce/learn/continuing-education-renewal-fees/",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.comptia.org/en-us/resources/ce/learn/renewing-multiple-certifications/",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.comptia.org/en-us/resources/ce/choose/renew-with-a-single-activity/earn-a-higher-level-comptia-certification/",
+          "verified_on": "2026-11-27"
+        }
+      ],
+      "description": "Continuing Education (CE) credential. Check your certification edition and the renewal shown in your CompTIA account.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": "CEU",
+          "cycle_minimum_milli": 60000,
+          "annual_minimum_milli": null,
+          "annual_period": "unknown",
+          "fee_cadence": "per_cycle",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "conditional",
+        "renewal_anchor": "unknown",
+        "fee_options": [
+          {
+            "condition": "Total CE fee for the three-year cycle when using the paid CEU route",
+            "amount": {
+              "minor_units": 15000,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Qualifying full-renewal route with CE fees waived by CompTIA",
+            "amount": {
+              "minor_units": 0,
+              "currency": "USD",
+              "exponent": 2
+            }
+          }
+        ],
+        "routes": [
+          {
+            "kind": "credits",
+            "description": "Submit eligible CEUs earned during this cycle. Check the exam objectives and documentation."
+          },
+          {
+            "kind": "higher_credential",
+            "description": "Review the applicable higher-credential matrix and confirm which active lower credentials were renewed."
+          }
+        ],
+        "notes": [
+          "Select the highest applicable intent level in your CompTIA account. Earning and renewing a higher credential can have different effects. Verify each individual outcome before recording a renewal."
+        ]
+      }
+    },
+    {
+      "id": "comptia.securityx",
+      "revision": 1,
+      "title": "CompTIA SecurityX ce",
+      "provider": "CompTIA",
+      "effective_on": null,
+      "sources": [
+        {
+          "url": "https://www.comptia.org/en-us/resources/ce/learn/earn-continuing-education-units-ceus/",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.comptia.org/en-us/resources/ce/learn/continuing-education-renewal-fees/",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.comptia.org/en-us/resources/ce/learn/renewing-multiple-certifications/",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.comptia.org/en-us/resources/ce/choose/renew-with-a-single-activity/earn-a-higher-level-comptia-certification/",
+          "verified_on": "2026-11-27"
+        }
+      ],
+      "description": "Continuing Education (CE) credential. Check your certification edition and the renewal shown in your CompTIA account.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": "CEU",
+          "cycle_minimum_milli": 75000,
+          "annual_minimum_milli": null,
+          "annual_period": "unknown",
+          "fee_cadence": "per_cycle",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "conditional",
+        "renewal_anchor": "unknown",
+        "fee_options": [
+          {
+            "condition": "Total CE fee for the three-year cycle when using the paid CEU route",
+            "amount": {
+              "minor_units": 15000,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Qualifying full-renewal route with CE fees waived by CompTIA",
+            "amount": {
+              "minor_units": 0,
+              "currency": "USD",
+              "exponent": 2
+            }
+          }
+        ],
+        "routes": [
+          {
+            "kind": "credits",
+            "description": "Submit eligible CEUs earned during this cycle. Check the exam objectives and documentation."
+          },
+          {
+            "kind": "higher_credential",
+            "description": "Review the applicable higher-credential matrix and confirm which active lower credentials were renewed."
+          }
+        ],
+        "notes": [
+          "Select the highest applicable intent level in your CompTIA account. Earning and renewing a higher credential can have different effects. Verify each individual outcome before recording a renewal."
+        ]
+      }
+    },
+    {
+      "id": "isaca.crisc",
+      "revision": 1,
+      "title": "CRISC",
+      "provider": "ISACA",
+      "effective_on": null,
+      "sources": [
+        {
+          "url": "https://www.isaca.org/credentialing/crisc/maintain-crisc-certification",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.isaca.org/credentialing/how-to-earn-cpe",
+          "verified_on": "2026-11-25"
+        }
+      ],
+      "description": "Public policy reference. Confirm current rules and your individual renewal dates before use.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": "CPE",
+          "cycle_minimum_milli": 120000,
+          "annual_minimum_milli": 20000,
+          "annual_period": "calendar_year",
+          "fee_cadence": "annual",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "conditional",
+        "renewal_anchor": "calendar_period",
+        "fee_options": [
+          {
+            "condition": "ISACA member maintenance fee",
+            "amount": {
+              "minor_units": 4500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Non-member maintenance fee",
+            "amount": {
+              "minor_units": 8500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Member, third or subsequent certification on the ISACA invoice",
+            "amount": {
+              "minor_units": 2500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Non-member, third or subsequent certification on the ISACA invoice",
+            "amount": {
+              "minor_units": 5000,
+              "currency": "USD",
+              "exponent": 2
+            }
+          }
+        ],
+        "routes": [
+          {
+            "kind": "credits",
+            "description": "Meet annual and three-year relevant CPE requirements and pay maintenance fee."
+          }
+        ],
+        "notes": [
+          "Confirm the reporting period and order of certifications on your ISACA invoice. New CPE classification takes effect on 1 January 2027."
+        ]
+      }
+    },
+    {
+      "id": "isaca.crisc",
+      "revision": 2,
+      "title": "CRISC",
+      "provider": "ISACA",
+      "effective_on": "2027-01-01",
+      "sources": [
+        {
+          "url": "https://www.isaca.org/credentialing/crisc/maintain-crisc-certification",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.isaca.org/credentialing/how-to-earn-cpe",
+          "verified_on": "2026-11-25"
+        },
+        {
+          "url": "https://www.isaca.org/credentialing/cpe-2027",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/general/cpe_policy.pdf",
+          "verified_on": "2026-11-27"
+        }
+      ],
+      "description": "Public policy reference. Confirm current rules and your individual renewal dates before use.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": "CPE",
+          "cycle_minimum_milli": 120000,
+          "annual_minimum_milli": 20000,
+          "annual_period": "calendar_year",
+          "fee_cadence": "annual",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "conditional",
+        "renewal_anchor": "calendar_period",
+        "fee_options": [
+          {
+            "condition": "ISACA member maintenance fee",
+            "amount": {
+              "minor_units": 4500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Non-member maintenance fee",
+            "amount": {
+              "minor_units": 8500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Member, third or subsequent certification on the ISACA invoice",
+            "amount": {
+              "minor_units": 2500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Non-member, third or subsequent certification on the ISACA invoice",
+            "amount": {
+              "minor_units": 5000,
+              "currency": "USD",
+              "exponent": 2
+            }
+          }
+        ],
+        "routes": [
+          {
+            "kind": "credits",
+            "description": "Meet annual and three-year relevant CPE requirements and pay maintenance fee."
+          }
+        ],
+        "notes": [
+          "From January 2027, record at least 20 CPE aligned with this certification exam content outline (ECO) per calendar year and at least 90 during the three-year period. Up to 30 other professional development CPE count toward the 120 total. Confirm reporting dates on your ISACA statement."
+        ]
+      }
+    },
+    {
+      "id": "isaca.cgeit",
+      "revision": 1,
+      "title": "CGEIT",
+      "provider": "ISACA",
+      "effective_on": null,
+      "sources": [
+        {
+          "url": "https://www.isaca.org/credentialing/cgeit/maintain-cgeit-certification",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.isaca.org/credentialing/how-to-earn-cpe",
+          "verified_on": "2026-11-25"
+        }
+      ],
+      "description": "Public policy reference. Confirm current rules and your individual renewal dates before use.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": "CPE",
+          "cycle_minimum_milli": 120000,
+          "annual_minimum_milli": 20000,
+          "annual_period": "calendar_year",
+          "fee_cadence": "annual",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "conditional",
+        "renewal_anchor": "calendar_period",
+        "fee_options": [
+          {
+            "condition": "ISACA member maintenance fee",
+            "amount": {
+              "minor_units": 4500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Non-member maintenance fee",
+            "amount": {
+              "minor_units": 8500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Member, third or subsequent certification on the ISACA invoice",
+            "amount": {
+              "minor_units": 2500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Non-member, third or subsequent certification on the ISACA invoice",
+            "amount": {
+              "minor_units": 5000,
+              "currency": "USD",
+              "exponent": 2
+            }
+          }
+        ],
+        "routes": [
+          {
+            "kind": "credits",
+            "description": "Meet annual and three-year relevant CPE requirements and pay maintenance fee."
+          }
+        ],
+        "notes": [
+          "Confirm the reporting period and order of certifications on your ISACA invoice. New CPE classification takes effect on 1 January 2027."
+        ]
+      }
+    },
+    {
+      "id": "isaca.cgeit",
+      "revision": 2,
+      "title": "CGEIT",
+      "provider": "ISACA",
+      "effective_on": "2027-01-01",
+      "sources": [
+        {
+          "url": "https://www.isaca.org/credentialing/cgeit/maintain-cgeit-certification",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.isaca.org/credentialing/how-to-earn-cpe",
+          "verified_on": "2026-11-25"
+        },
+        {
+          "url": "https://www.isaca.org/credentialing/cpe-2027",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/general/cpe_policy.pdf",
+          "verified_on": "2026-11-27"
+        }
+      ],
+      "description": "Public policy reference. Confirm current rules and your individual renewal dates before use.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": "CPE",
+          "cycle_minimum_milli": 120000,
+          "annual_minimum_milli": 20000,
+          "annual_period": "calendar_year",
+          "fee_cadence": "annual",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "conditional",
+        "renewal_anchor": "calendar_period",
+        "fee_options": [
+          {
+            "condition": "ISACA member maintenance fee",
+            "amount": {
+              "minor_units": 4500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Non-member maintenance fee",
+            "amount": {
+              "minor_units": 8500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Member, third or subsequent certification on the ISACA invoice",
+            "amount": {
+              "minor_units": 2500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Non-member, third or subsequent certification on the ISACA invoice",
+            "amount": {
+              "minor_units": 5000,
+              "currency": "USD",
+              "exponent": 2
+            }
+          }
+        ],
+        "routes": [
+          {
+            "kind": "credits",
+            "description": "Meet annual and three-year relevant CPE requirements and pay maintenance fee."
+          }
+        ],
+        "notes": [
+          "From January 2027, record at least 20 CPE aligned with this certification exam content outline (ECO) per calendar year and at least 90 during the three-year period. Up to 30 other professional development CPE count toward the 120 total. Confirm reporting dates on your ISACA statement."
+        ]
+      }
+    },
+    {
+      "id": "mile2.cisso",
+      "revision": 1,
+      "title": "Mile2 Certified Information Systems Security Officer",
+      "provider": "Mile2",
+      "effective_on": "2017-01-01",
+      "sources": [
+        {
+          "url": "https://mile2.com/certification-renewal/",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://mile2.com/product/certification-renewal/",
+          "verified_on": "2026-11-27"
+        }
+      ],
+      "description": "Use for C)ISSO credentials issued in 2017 or later. Confirm earlier awards and their terms with Mile2.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": "CEU",
+          "cycle_minimum_milli": 60000,
+          "annual_minimum_milli": null,
+          "annual_period": "unknown",
+          "fee_cadence": "per_cycle",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "unknown",
+        "renewal_anchor": "unknown",
+        "fee_options": [],
+        "routes": [
+          {
+            "kind": "credits",
+            "description": "Submit qualifying CEUs through the Mile2 transcript, accept the applicable code of ethics and pay the renewal invoice."
+          }
+        ],
+        "notes": [
+          "Confirm the price for the selected credential on the renewal order. Check the individual credential for its expiration date."
+        ]
+      }
+    }
+  ]
+}

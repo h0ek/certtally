@@ -1,0 +1,195 @@
+[
+  {
+    "template_id": "isc2.cc",
+    "revision": 1,
+    "source_url": "https://www.isc2.org/policies-procedures/member-policies",
+    "verified_on": "2026-11-27",
+    "group_a_minimum_milli": 45000,
+    "total_minimum_milli": 45000,
+    "categories": [
+      {
+        "label": "Group A",
+        "maximum_milli": null,
+        "max_certifications": null
+      },
+      {
+        "label": "Group B",
+        "maximum_milli": null,
+        "max_certifications": null
+      }
+    ],
+    "notes": [
+      "Classify credits using the issuer domain and activity rules. Group A is the required domain-specific portion; annual recommendations are not annual minima.",
+      "Do not count a previously passed ISC2 exam retaken for credits. The 90 days following cycle expiration are eligible for CPE earning and submission. Record the AMF due date separately."
+    ]
+  },
+  {
+    "template_id": "isc2.cissp",
+    "revision": 1,
+    "source_url": "https://www.isc2.org/policies-procedures/member-policies",
+    "verified_on": "2026-11-27",
+    "group_a_minimum_milli": 90000,
+    "total_minimum_milli": 120000,
+    "categories": [
+      {
+        "label": "Group A",
+        "maximum_milli": null,
+        "max_certifications": null
+      },
+      {
+        "label": "Group B",
+        "maximum_milli": null,
+        "max_certifications": null
+      }
+    ],
+    "notes": [
+      "Classify credits using the issuer domain and activity rules. Group A is the required domain-specific portion; annual recommendations are not annual minima.",
+      "Do not count a previously passed ISC2 exam retaken for credits. The 90 days following cycle expiration are eligible for CPE earning and submission. Record the AMF due date separately."
+    ]
+  },
+  {
+    "template_id": "isc2.sscp",
+    "revision": 1,
+    "source_url": "https://www.isc2.org/policies-procedures/member-policies",
+    "verified_on": "2026-11-27",
+    "group_a_minimum_milli": 45000,
+    "total_minimum_milli": 60000,
+    "categories": [
+      {
+        "label": "Group A",
+        "maximum_milli": null,
+        "max_certifications": null
+      },
+      {
+        "label": "Group B",
+        "maximum_milli": null,
+        "max_certifications": null
+      }
+    ],
+    "notes": [
+      "Classify credits using the issuer domain and activity rules. Group A is the required domain-specific portion; annual recommendations are not annual minima.",
+      "Do not count a previously passed ISC2 exam retaken for credits. The 90 days following cycle expiration are eligible for CPE earning and submission. Record the AMF due date separately."
+    ]
+  },
+  {
+    "template_id": "isc2.cgrc",
+    "revision": 1,
+    "source_url": "https://www.isc2.org/policies-procedures/member-policies",
+    "verified_on": "2026-11-27",
+    "group_a_minimum_milli": 45000,
+    "total_minimum_milli": 60000,
+    "categories": [
+      {
+        "label": "Group A",
+        "maximum_milli": null,
+        "max_certifications": null
+      },
+      {
+        "label": "Group B",
+        "maximum_milli": null,
+        "max_certifications": null
+      }
+    ],
+    "notes": [
+      "Classify credits using the issuer domain and activity rules. Group A is the required domain-specific portion; annual recommendations are not annual minima.",
+      "Do not count a previously passed ISC2 exam retaken for credits. The 90 days following cycle expiration are eligible for CPE earning and submission. Record the AMF due date separately."
+    ]
+  },
+  {
+    "template_id": "isc2.ccsp",
+    "revision": 1,
+    "source_url": "https://www.isc2.org/policies-procedures/member-policies",
+    "verified_on": "2026-11-27",
+    "group_a_minimum_milli": 60000,
+    "total_minimum_milli": 90000,
+    "categories": [
+      {
+        "label": "Group A",
+        "maximum_milli": null,
+        "max_certifications": null
+      },
+      {
+        "label": "Group B",
+        "maximum_milli": null,
+        "max_certifications": null
+      }
+    ],
+    "notes": [
+      "Classify credits using the issuer domain and activity rules. Group A is the required domain-specific portion; annual recommendations are not annual minima.",
+      "Do not count a previously passed ISC2 exam retaken for credits. The 90 days following cycle expiration are eligible for CPE earning and submission. Record the AMF due date separately."
+    ]
+  },
+  {
+    "template_id": "isc2.csslp",
+    "revision": 1,
+    "source_url": "https://www.isc2.org/policies-procedures/member-policies",
+    "verified_on": "2026-11-27",
+    "group_a_minimum_milli": 60000,
+    "total_minimum_milli": 90000,
+    "categories": [
+      {
+        "label": "Group A",
+        "maximum_milli": null,
+        "max_certifications": null
+      },
+      {
+        "label": "Group B",
+        "maximum_milli": null,
+        "max_certifications": null
+      }
+    ],
+    "notes": [
+      "Classify credits using the issuer domain and activity rules. Group A is the required domain-specific portion; annual recommendations are not annual minima.",
+      "Do not count a previously passed ISC2 exam retaken for credits. The 90 days following cycle expiration are eligible for CPE earning and submission. Record the AMF due date separately."
+    ]
+  },
+  {
+    "template_id": "giac.standard-renewal",
+    "revision": 1,
+    "source_url": "https://www.giac.org/renewal/cpe-information",
+    "verified_on": "2026-11-27",
+    "group_a_minimum_milli": null,
+    "total_minimum_milli": 36000,
+    "categories": [
+      {
+        "label": "GIAC/SANS Affiliated Programs",
+        "maximum_milli": 36000,
+        "max_certifications": 5
+      },
+      {
+        "label": "Career Development Activities",
+        "maximum_milli": 36000,
+        "max_certifications": 3
+      },
+      {
+        "label": "Other Industry Training",
+        "maximum_milli": 18000,
+        "max_certifications": 3
+      },
+      {
+        "label": "SANS NetWars",
+        "maximum_milli": 12000,
+        "max_certifications": 3
+      },
+      {
+        "label": "Cyber Ranges",
+        "maximum_milli": 12000,
+        "max_certifications": 3
+      },
+      {
+        "label": "Work Experience",
+        "maximum_milli": 12000,
+        "max_certifications": 3
+      },
+      {
+        "label": "Community Participation",
+        "maximum_milli": 12000,
+        "max_certifications": 3
+      }
+    ],
+    "notes": [
+      "Confirm each activity is relevant to the renewing credential and eligible in the chosen issuer category. A qualifying newly earned accredited certification may qualify; renewing an existing certification does not qualify as a new certification.",
+      "Do not count associated training and the award twice without issuer permission. Check the cross-certification warning after assigning a category. Confirm each event and its classification with GIAC."
+    ]
+  }
+]

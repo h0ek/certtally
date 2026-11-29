@@ -1,0 +1,75 @@
+{
+  "schema_version": 2,
+  "templates": [
+    {
+      "id": "giac.standard-renewal",
+      "revision": 1,
+      "title": "GIAC standard renewal program",
+      "provider": "GIAC",
+      "effective_on": null,
+      "sources": [
+        {
+          "url": "https://www.giac.org/knowledge-base/renewal",
+          "verified_on": "2026-11-25"
+        },
+        {
+          "url": "https://www.giac.org/knowledge-base/other-accredited",
+          "verified_on": "2026-11-25"
+        },
+        {
+          "url": "https://www.giac.org/renewal/how-to-renew",
+          "verified_on": "2026-11-25"
+        }
+      ],
+      "description": "Public policy reference. Confirm current rules and your individual renewal dates before use.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 48,
+          "credit_unit": "CPE",
+          "cycle_minimum_milli": 36000,
+          "annual_minimum_milli": null,
+          "annual_period": "unknown",
+          "fee_cadence": "per_cycle",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "conditional",
+        "renewal_anchor": "previous_expiry",
+        "fee_options": [
+          {
+            "condition": "First renewal",
+            "amount": {
+              "minor_units": 49900,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Additional renewal registration within two years of first renewal",
+            "amount": {
+              "minor_units": 24900,
+              "currency": "USD",
+              "exponent": 2
+            }
+          }
+        ],
+        "routes": [
+          {
+            "kind": "credits",
+            "description": "Collect qualifying CPE and pay the applicable maintenance fee."
+          },
+          {
+            "kind": "exam",
+            "description": "Pass the renewal exam and pay the applicable maintenance fee."
+          }
+        ],
+        "notes": [
+          "A qualifying newly earned ANAB ISO/IEC 17024 accredited certification may be eligible for credit; renewal of an existing credential is not eligible in that category. Confirm limits and evidence with GIAC."
+        ]
+      }
+    }
+  ]
+}

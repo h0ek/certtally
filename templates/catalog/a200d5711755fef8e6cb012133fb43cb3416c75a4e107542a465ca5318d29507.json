@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "templates": [
+    {
+      "id": "microsoft.role-based-renewal",
+      "revision": 1,
+      "title": "Microsoft role-based or specialty certification",
+      "provider": "Microsoft",
+      "effective_on": null,
+      "sources": [
+        {
+          "url": "https://learn.microsoft.com/en-us/credentials/certifications/renew-your-microsoft-certification",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/credentials/support/credential-expiration-policy",
+          "verified_on": "2026-11-27"
+        }
+      ],
+      "description": "Generic policy for eligible associate, expert and specialty credentials; confirm the individual credential in Microsoft Learn.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 12,
+          "credit_unit": null,
+          "cycle_minimum_milli": null,
+          "annual_minimum_milli": null,
+          "annual_period": "unknown",
+          "fee_cadence": "none",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "none",
+        "renewal_anchor": "previous_expiry",
+        "fee_options": [],
+        "routes": [
+          {
+            "kind": "exam",
+            "description": "Pass the free online renewal assessment within the six-month eligibility window before expiration."
+          }
+        ],
+        "notes": [
+          "No CPE accumulation is required for this renewal path. The current model represents this as a non-credit renewal route; do not treat an unknown credit target as a failure. Expired certifications may require re-earning the credential."
+        ]
+      }
+    }
+  ]
+}

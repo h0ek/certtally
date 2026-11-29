@@ -1,0 +1,1 @@
+export const evidenceTypes = [{value:'certificate',label:'Certificate'},{value:'completion',label:'Completion proof'},{value:'attendance',label:'Attendance proof'},{value:'badge',label:'Digital badge'},{value:'payment',label:'Payment proof'},{value:'email',label:'Email'},{value:'screenshot',label:'Screenshot'},{value:'other',label:'Other'}];

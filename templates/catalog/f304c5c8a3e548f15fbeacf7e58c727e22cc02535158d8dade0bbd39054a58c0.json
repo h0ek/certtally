@@ -1,0 +1,91 @@
+{
+  "schema_version": 2,
+  "templates": [
+    {
+      "id": "isaca.cism",
+      "revision": 3,
+      "title": "CISM",
+      "provider": "ISACA",
+      "effective_on": "2027-01-01",
+      "sources": [
+        {
+          "url": "https://www.isaca.org/en/credentialing/cism/maintain-cism-certification",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.isaca.org/credentialing/how-to-earn-cpe",
+          "verified_on": "2026-11-25"
+        },
+        {
+          "url": "https://www.isaca.org/credentialing/cpe-2027",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/general/cpe_policy.pdf",
+          "verified_on": "2026-11-27"
+        }
+      ],
+      "description": "Public policy reference. Confirm current rules and your individual renewal dates before use.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": "CPE",
+          "cycle_minimum_milli": 120000,
+          "annual_minimum_milli": 20000,
+          "annual_period": "calendar_year",
+          "fee_cadence": "annual",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "conditional",
+        "renewal_anchor": "calendar_period",
+        "fee_options": [
+          {
+            "condition": "ISACA member maintenance fee",
+            "amount": {
+              "minor_units": 4500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Non-member maintenance fee",
+            "amount": {
+              "minor_units": 8500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Member, third or subsequent certification on the ISACA invoice",
+            "amount": {
+              "minor_units": 2500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          },
+          {
+            "condition": "Non-member, third or subsequent certification on the ISACA invoice",
+            "amount": {
+              "minor_units": 5000,
+              "currency": "USD",
+              "exponent": 2
+            }
+          }
+        ],
+        "routes": [
+          {
+            "kind": "credits",
+            "description": "Meet annual and three-year relevant CPE requirements and pay maintenance fee."
+          }
+        ],
+        "notes": [
+          "From January 2027, record at least 20 CPE aligned with this certification exam content outline (ECO) per calendar year and at least 90 during the three-year period. Up to 30 other professional development CPE count toward the 120 total. Confirm reporting dates on your ISACA statement."
+        ]
+      }
+    }
+  ]
+}

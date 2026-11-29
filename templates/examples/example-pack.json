@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "templates": [
+    {
+      "id": "custom.example-certification",
+      "revision": 1,
+      "title": "Example Professional Certification",
+      "provider": "Example Provider",
+      "effective_on": null,
+      "sources": [],
+      "description": "Fictional example for testing only, not a real renewal policy.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": "CPE",
+          "cycle_minimum_milli": 60000,
+          "annual_minimum_milli": null,
+          "annual_period": "unknown",
+          "fee_cadence": "unknown",
+          "fee": null
+        }
+      }
+    },
+    {
+      "id": "custom.example-training",
+      "revision": 1,
+      "title": "Example Training",
+      "provider": null,
+      "effective_on": null,
+      "sources": [],
+      "description": "Fictional activity template for testing only.",
+      "data": {
+        "type": "activity",
+        "kind": "training",
+        "category": "Training",
+        "hours_milli": 0,
+        "official_credit_milli": null,
+        "credit_unit": null
+      }
+    }
+  ]
+}

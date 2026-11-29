@@ -1,0 +1,94 @@
+[
+  {
+    "template_id": "isaca.cisa",
+    "revision": 3,
+    "source_url": "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/general/cpe_policy.pdf",
+    "verified_on": "2026-11-27",
+    "group_a_minimum_milli": 90000,
+    "total_minimum_milli": 120000,
+    "categories": [
+      {
+        "label": "ECO aligned",
+        "maximum_milli": null,
+        "max_certifications": null
+      },
+      {
+        "label": "Other professional development",
+        "maximum_milli": 30000,
+        "max_certifications": null
+      }
+    ],
+    "notes": [
+      "From January 2027, record at least 20 CPE aligned with this certification exam content outline (ECO) per calendar year and at least 90 during the three-year period. Up to 30 other professional development CPE count toward the 120 total. Confirm reporting dates on your ISACA statement."
+    ]
+  },
+  {
+    "template_id": "isaca.cism",
+    "revision": 3,
+    "source_url": "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/general/cpe_policy.pdf",
+    "verified_on": "2026-11-27",
+    "group_a_minimum_milli": 90000,
+    "total_minimum_milli": 120000,
+    "categories": [
+      {
+        "label": "ECO aligned",
+        "maximum_milli": null,
+        "max_certifications": null
+      },
+      {
+        "label": "Other professional development",
+        "maximum_milli": 30000,
+        "max_certifications": null
+      }
+    ],
+    "notes": [
+      "From January 2027, record at least 20 CPE aligned with this certification exam content outline (ECO) per calendar year and at least 90 during the three-year period. Up to 30 other professional development CPE count toward the 120 total. Confirm reporting dates on your ISACA statement."
+    ]
+  },
+  {
+    "template_id": "isaca.crisc",
+    "revision": 2,
+    "source_url": "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/general/cpe_policy.pdf",
+    "verified_on": "2026-11-27",
+    "group_a_minimum_milli": 90000,
+    "total_minimum_milli": 120000,
+    "categories": [
+      {
+        "label": "ECO aligned",
+        "maximum_milli": null,
+        "max_certifications": null
+      },
+      {
+        "label": "Other professional development",
+        "maximum_milli": 30000,
+        "max_certifications": null
+      }
+    ],
+    "notes": [
+      "From January 2027, record at least 20 CPE aligned with this certification exam content outline (ECO) per calendar year and at least 90 during the three-year period. Up to 30 other professional development CPE count toward the 120 total. Confirm reporting dates on your ISACA statement."
+    ]
+  },
+  {
+    "template_id": "isaca.cgeit",
+    "revision": 2,
+    "source_url": "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/general/cpe_policy.pdf",
+    "verified_on": "2026-11-27",
+    "group_a_minimum_milli": 90000,
+    "total_minimum_milli": 120000,
+    "categories": [
+      {
+        "label": "ECO aligned",
+        "maximum_milli": null,
+        "max_certifications": null
+      },
+      {
+        "label": "Other professional development",
+        "maximum_milli": 30000,
+        "max_certifications": null
+      }
+    ],
+    "notes": [
+      "From January 2027, record at least 20 CPE aligned with this certification exam content outline (ECO) per calendar year and at least 90 during the three-year period. Up to 30 other professional development CPE count toward the 120 total. Confirm reporting dates on your ISACA statement."
+    ]
+  }
+]

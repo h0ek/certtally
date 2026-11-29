@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "templates": [
+    {
+      "id": "microsoft.fundamentals",
+      "revision": 1,
+      "title": "Microsoft Fundamentals certification",
+      "provider": "Microsoft",
+      "effective_on": null,
+      "sources": [
+        {
+          "url": "https://learn.microsoft.com/en-us/credentials/certifications/renew-your-microsoft-certification",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/credentials/support/credential-expiration-policy",
+          "verified_on": "2026-11-27"
+        }
+      ],
+      "description": "Fundamentals credentials do not expire and have no renewal requirement. Retirement of an exam or credential may affect transcript display.",
+      "data": {
+        "type": "certification",
+        "kind": "lifetime",
+        "requirements": null
+      }
+    }
+  ]
+}

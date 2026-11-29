@@ -1,0 +1,63 @@
+{
+  "schema_version": 2,
+  "templates": [
+    {
+      "id": "eccouncil.ceh",
+      "revision": 1,
+      "title": "Certified Ethical Hacker (CEH)",
+      "provider": "EC-Council",
+      "effective_on": null,
+      "sources": [
+        {
+          "url": "https://eccouncil.zendesk.com/hc/en-us/articles/205340096-My-certification-is-on-the-CPE-scheme-list-can-I-pay-the-CE-fee-and-have-my-certification-renewed",
+          "verified_on": "2026-11-25"
+        },
+        {
+          "url": "https://eccouncil.zendesk.com/hc/en-us/articles/206971906-What-is-EC-Council-Continuing-Education-Fees",
+          "verified_on": "2026-11-25"
+        },
+        {
+          "url": "https://www.eccouncil.org/train-certify/certified-ethical-hacker-ceh/",
+          "verified_on": "2026-11-25"
+        }
+      ],
+      "description": "Public policy reference. Confirm current rules and your individual renewal dates before use.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": "ECE",
+          "cycle_minimum_milli": 120000,
+          "annual_minimum_milli": null,
+          "annual_period": "unknown",
+          "fee_cadence": "annual",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "conditional",
+        "renewal_anchor": "unknown",
+        "fee_options": [
+          {
+            "condition": "Standard ECE certification fee category; verify combined holdings and exceptions",
+            "amount": {
+              "minor_units": 8000,
+              "currency": "USD",
+              "exponent": 2
+            }
+          }
+        ],
+        "routes": [
+          {
+            "kind": "credits",
+            "description": "Submit qualifying continuing education credits and maintain applicable fees."
+          }
+        ],
+        "notes": [
+          "Confirm ECE cycle separately from annual credential expiry or fee dates. Other EC-Council credentials may have different fees."
+        ]
+      }
+    }
+  ]
+}

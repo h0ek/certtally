@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "templates": [
+    {
+      "id": "mile2.cisso",
+      "revision": 1,
+      "title": "Mile2 Certified Information Systems Security Officer",
+      "provider": "Mile2",
+      "effective_on": "2017-01-01",
+      "sources": [
+        {
+          "url": "https://mile2.com/certification-renewal/",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://mile2.com/product/certification-renewal/",
+          "verified_on": "2026-11-27"
+        }
+      ],
+      "description": "Use for C)ISSO credentials issued in 2017 or later. Confirm earlier awards and their terms with Mile2.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": "CEU",
+          "cycle_minimum_milli": 60000,
+          "annual_minimum_milli": null,
+          "annual_period": "unknown",
+          "fee_cadence": "per_cycle",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "unknown",
+        "renewal_anchor": "unknown",
+        "fee_options": [],
+        "routes": [
+          {
+            "kind": "credits",
+            "description": "Submit qualifying CEUs through the Mile2 transcript, accept the applicable code of ethics and pay the renewal invoice."
+          }
+        ],
+        "notes": [
+          "Confirm the price for the selected credential on the renewal order. Check the individual credential for its expiration date."
+        ]
+      }
+    }
+  ]
+}

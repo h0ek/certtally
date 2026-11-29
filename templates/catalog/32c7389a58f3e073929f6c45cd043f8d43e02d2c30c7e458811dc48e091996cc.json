@@ -1,0 +1,58 @@
+{
+  "schema_version": 2,
+  "templates": [
+    {
+      "id": "cisco.associate",
+      "revision": 1,
+      "title": "Cisco Associate recertification program",
+      "provider": "Cisco",
+      "effective_on": null,
+      "sources": [
+        {
+          "url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/recertification/index.html",
+          "verified_on": "2026-11-25"
+        },
+        {
+          "url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/policies.html",
+          "verified_on": "2026-11-25"
+        },
+        {
+          "url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/continuing-education/policies.html",
+          "verified_on": "2026-11-25"
+        }
+      ],
+      "description": "Public policy reference. Confirm current rules and your individual renewal dates before use.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": "CE",
+          "cycle_minimum_milli": 30000,
+          "annual_minimum_milli": null,
+          "annual_period": "unknown",
+          "fee_cadence": "unknown",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "unknown",
+        "renewal_anchor": "completion_date",
+        "fee_options": [],
+        "routes": [
+          {
+            "kind": "credits",
+            "description": "Earn eligible Cisco Continuing Education credits."
+          },
+          {
+            "kind": "exam",
+            "description": "Pass an eligible exam under Cisco recertification policy."
+          }
+        ],
+        "notes": [
+          "Not all training is eligible. Confirm the specific certification and track; this is a program reference, not an individual credential."
+        ]
+      }
+    }
+  ]
+}

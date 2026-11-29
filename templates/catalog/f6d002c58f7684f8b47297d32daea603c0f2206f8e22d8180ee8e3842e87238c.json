@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "templates": [
+    {
+      "id": "isc2.cgrc",
+      "revision": 1,
+      "title": "CGRC",
+      "provider": "ISC2",
+      "effective_on": null,
+      "sources": [
+        {
+          "url": "https://www.isc2.org/policies-procedures/member-policies",
+          "verified_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.isc2.org/policies-procedures/amfs-overview",
+          "verified_on": "2026-11-27"
+        }
+      ],
+      "description": "Public policy reference. Confirm individual cycle dates, eligible activities and applicable membership fees.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": "CPE",
+          "cycle_minimum_milli": 60000,
+          "annual_minimum_milli": null,
+          "annual_period": "unknown",
+          "fee_cadence": "annual",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "membership",
+        "renewal_anchor": "unknown",
+        "fee_options": [
+          {
+            "condition": "Standard certified member annual maintenance fee; shared across eligible certifications",
+            "amount": {
+              "minor_units": 13500,
+              "currency": "USD",
+              "exponent": 2
+            }
+          }
+        ],
+        "routes": [
+          {
+            "kind": "credits",
+            "description": "Meet the three-year CPE requirements and maintain membership."
+          }
+        ],
+        "notes": [
+          "Group A: at least 45 CPE; remaining 15 may be Group A or B. Annual targets are recommendations, not mandatory annual minima.",
+          "Verify the applicable grace-period rules and individual dates with ISC2. Shared AMF is charged once; taxes may apply."
+        ]
+      }
+    }
+  ]
+}

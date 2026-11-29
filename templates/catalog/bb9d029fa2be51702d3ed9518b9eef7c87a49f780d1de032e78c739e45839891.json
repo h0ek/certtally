@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "templates": [
+    {
+      "id": "aws.cloud-practitioner",
+      "revision": 2,
+      "title": "AWS Certified Cloud Practitioner",
+      "provider": "Amazon Web Services",
+      "effective_on": null,
+      "sources": [
+        {
+          "url": "https://aws.amazon.com/certification/recertification/",
+          "verified_on": "2026-11-28"
+        }
+      ],
+      "description": "Three-year certification. Record the renewal confirmed by AWS.",
+      "data": {
+        "type": "certification",
+        "kind": "renewable",
+        "requirements": {
+          "cycle_months": 36,
+          "credit_unit": null,
+          "cycle_minimum_milli": null,
+          "annual_minimum_milli": null,
+          "annual_period": "unknown",
+          "fee_cadence": "unknown",
+          "fee": null
+        }
+      },
+      "policy": {
+        "fee_scope": "conditional",
+        "renewal_anchor": "unknown",
+        "fee_options": [],
+        "routes": [
+          {
+            "kind": "exam",
+            "description": "Pass the latest Cloud Practitioner exam or any Associate-level or Professional-level exam while active for three years."
+          },
+          {
+            "kind": "course",
+            "description": "Complete the free AWS Cloud Quest: Recertify Cloud Practitioner when the credential is within six months of expiry for three years."
+          }
+        ],
+        "notes": [
+          "AWS measures the new term from completion. Confirm the new expiration in your AWS Certification Account."
+        ]
+      }
+    }
+  ]
+}
