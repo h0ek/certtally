@@ -4,7 +4,7 @@ import { createPrivateKey, generateKeyPairSync } from 'node:crypto';
 import { mkdtemp, writeFile, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { artifactNames, buildManifest, rawPublicKey, signManifest, verifyManifest, verifyDirectory, validateManifest } from '../scripts/release-signing.mjs';
+import { artifactNames, buildManifest, parseReleaseTag, rawPublicKey, signManifest, verifyManifest, verifyDirectory, validateManifest } from '../scripts/release-signing.mjs';
 
 const tag = 'v1.0.0';
 const fixture = JSON.parse(await readFile(new URL('./release-signature-vector.json', import.meta.url), 'utf8'));
@@ -20,8 +20,17 @@ test('shared Ed25519 release signature vector and exact bytes', () => {
   assert.throws(() => verifyManifest('a'.repeat(64), bytes, fixture.signature, tag));
 });
 
-test('reject nonstable tags, wrong names, duplicate target, bad sizes and fields', () => {
-  for (const invalid of ['1.0.0', 'v01.0.0', 'v1.0.0-rc.1', 'v1.0.0+build', 'v1.0/0', 'v4294967296.0.0', 'v1.0.0\n']) assert.throws(() => artifactNames(invalid));
+test('accept canonical tags only and reject malformed manifest artifacts', () => {
+  assert.deepEqual(parseReleaseTag('v1.0.0'), { version: '1.0.0', prerelease: false });
+  for (const channel of ['alpha', 'beta', 'rc']) {
+    const prerelease = `1.0.0-${channel}.1`;
+    assert.deepEqual(parseReleaseTag(`v${prerelease}`), { version: prerelease, prerelease: true });
+    assert.deepEqual(artifactNames(`v${prerelease}`), [
+      `certtally-${prerelease}-linux-x86_64.AppImage`,
+      `certtally-${prerelease}-windows-x86_64.exe`,
+    ]);
+  }
+  for (const invalid of ['1.0.0', 'v01.0.0', 'v1.0.0-rc.01', 'v1.0.0-beta', 'v1.0.0-preview.1', 'v1.0.0+build', 'v1.0/0', 'v4294967296.0.0', 'v1.0.0\n', 'v1.0.0-alpha.1\r', 'v1.0.0-beta.1\u2028']) assert.throws(() => artifactNames(invalid));
   for (const mutate of [v => v.artifacts[0].filename = '../payload', v => v.artifacts[1] = v.artifacts[0], v => v.artifacts[0].size = 0, v => v.artifacts[0].size = 2 ** 31, v => v.artifacts[0].sha256 = 'f'.repeat(63), v => v.artifacts[0].url = 'https://other.invalid']) {
     const value = JSON.parse(bytes.toString()); mutate(value);
     assert.throws(() => validateManifest(Buffer.from(JSON.stringify(value)), tag));
@@ -31,6 +40,7 @@ test('reject nonstable tags, wrong names, duplicate target, bad sizes and fields
 test('sign and verify exactly two staged artifacts, reject file replacement and wrong signer', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'certtally-release-test-'));
   try {
+    const tag = 'v1.0.0-rc.1';
     const [linux, windows] = artifactNames(tag);
     await writeFile(join(directory, linux), 'linux');
     await writeFile(join(directory, windows), 'windows');
@@ -42,6 +52,7 @@ test('sign and verify exactly two staged artifacts, reject file replacement and 
     await writeFile(join(directory, 'certtally-release.json'), manifest);
     await writeFile(join(directory, 'certtally-release.sig'), `${signature}\n`);
     assert.equal((await verifyDirectory(directory, tag, pin)).artifacts.length, 2);
+    await assert.rejects(verifyDirectory(directory, 'v1.0.0', pin), /Invalid release manifest/);
     await writeFile(join(directory, linux), 'LINUX');
     await assert.rejects(verifyDirectory(directory, tag, pin), /Artifact mismatch/);
     await writeFile(join(directory, linux), 'shorter or longer');
@@ -67,6 +78,9 @@ test('one transition tag uses the previous trusted release pin and later tags us
   const old='1'.repeat(64), next='2'.repeat(64), bridge={tag:'v2.10.0',previous:'v2.9.0'};
   assert.equal(bridgePin(bridge.tag,next,bridge,old),old);
   assert.equal(bridgePin('v2.11.0',next,bridge,old),next);
+  assert.equal(bridgePin('v2.11.0-rc.1',next,bridge,old),next);
+  assert.throws(()=>bridgePin('v2.10.0-beta.1',next,{...bridge,tag:'v2.10.0-beta.1'},old));
+  assert.throws(()=>bridgePin(bridge.tag,next,{...bridge,previous:'v2.9.0-rc.1'},old));
   assert.throws(()=>bridgePin(bridge.tag,next,{...bridge,previous:'v3.0.0'},old));
   assert.throws(()=>bridgePin(bridge.tag,next,bridge,next));
 });
