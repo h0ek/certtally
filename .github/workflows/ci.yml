@@ -158,6 +158,15 @@ jobs:
           git diff --exit-code HEAD --
           node scripts/release-build.mjs stage "$RELEASE_PLATFORM"
           node scripts/encrypt-candidate.mjs encrypt "$RELEASE_PLATFORM"
+      - name: Record Linux package versions for redistribution
+        if: runner.os == 'Linux'
+        run: |
+          export LC_ALL=C.UTF-8
+          mkdir -p .build/release-receipt
+          dpkg-query -W -f='${db:Status-Status}\t${binary:Package}\t${Version}\t${source:Package}\t${source:Version}\n' |
+            awk -F '\t' -v OFS='\t' '$1 == "installed" && $2 != "" && $3 != "" && $4 != "" && $5 != "" { print $2, $3, $4, $5 }' |
+            sort > .build/release-receipt/ubuntu-packages.tsv
+          test -s .build/release-receipt/ubuntu-packages.tsv
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: inputs.package_candidates == true
         with:
@@ -171,7 +180,9 @@ jobs:
         if: inputs.package_candidates == true
         with:
           name: certtally-${{ matrix.platform }}-receipt-attempt-${{ github.run_attempt }}
-          path: .build/release-receipt/receipt.json
+          path: |
+            .build/release-receipt/receipt.json
+            .build/release-receipt/ubuntu-packages.tsv
           if-no-files-found: error
           retention-days: 14
           include-hidden-files: true

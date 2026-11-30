@@ -108,6 +108,8 @@ If a private key is lost or compromised, withdraw the affected distribution and 
 
 Record the npm and Cargo lockfile SHA-256 values and the RustSec database revision. Review target-specific dependencies and their relationship to the application for each outstanding advisory.
 
+The Linux build receipt includes `ubuntu-packages.tsv` with the binary package name and version followed by the source package name and version. Match the AppImage contents to this list. It also includes packages used only on the runner.
+
 Record the SHA-256 of each exact executable. Extract the AppImage and inventory its files, including the runtime, shared libraries, helpers and libraries bundled by native dependencies. On Windows, inspect the executable and inventory the dependencies built into it. Identify the originating package and version, applicable licenses and corresponding source for each distributed component. Compare those results with [the source dependency inventory](../THIRD_PARTY_NOTICES.md). Add the required copyright notices, license texts and source or relinking materials to the distribution, with a verified access path for recipients. Confirm that all required material is available before publication.
 
 The release workflow pins checkout, setup-node and upload-artifact to full commits and disables the package-manager cache. Review the upstream action definitions and runner runtime when changing a pin. Perform the signing steps only after native QA has accepted the exact staged candidates.
