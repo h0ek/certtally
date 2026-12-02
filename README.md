@@ -49,7 +49,7 @@ chmod +x certtally-1.0.0-alpha.1-linux-x86_64.AppImage
 
 If your system doesn’t have FUSE, try `APPIMAGE_EXTRACT_AND_RUN=1 ./certtally-1.0.0-alpha.1-linux-x86_64.AppImage`.
 
-**Windows (x86_64).** Save the portable EXE to a local folder and open it. There’s no installer. If Windows is missing the WebView2 Runtime, install the Evergreen Runtime from [Microsoft](https://developer.microsoft.com/en-us/microsoft-edge/webview2/).
+**Windows (x86_64).** Save the portable EXE to a local folder and open it. CertTally requires the Evergreen WebView2 Runtime and the Visual C++ v14 Redistributable for x64. If either is missing, install it from Microsoft. [WebView2](https://developer.microsoft.com/en-us/microsoft-edge/webview2/) · [Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist)
 
 The portable EXE has no Authenticode signature. Microsoft Defender SmartScreen may warn about it, and Smart App Control may block it.
 
