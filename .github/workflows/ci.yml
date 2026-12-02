@@ -181,17 +181,38 @@ jobs:
           $tools = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
           $dumpbin = & $tools -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -find 'VC\Tools\MSVC\**\bin\Hostx64\x64\dumpbin.exe' | Select-Object -First 1
           if (-not $dumpbin) { throw 'MSVC dumpbin was not found' }
+          $toolset = (Get-Item -LiteralPath $dumpbin).Directory.Parent.Parent.Parent
+          $install = & $tools -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          $redist = Join-Path $install 'VC\Redist'
+          if (-not (Test-Path -LiteralPath $redist -PathType Container)) { throw 'MSVC REDIST directory was not found' }
+          $libraries = @('libcmt.lib', 'libvcruntime.lib', 'libucrt.lib', 'msvcrt.lib')
+          Write-Host ('MSVC toolset version: ' + $toolset.Name)
+          Get-ChildItem -LiteralPath (Join-Path $toolset.FullName 'lib\x64') -File |
+            Where-Object Name -In $libraries |
+            Get-FileHash -Algorithm SHA256 |
+            ForEach-Object { 'VC Tools: {0} {1}' -f (Split-Path -Leaf $_.Path), $_.Hash }
+          $listed = @(Get-ChildItem -LiteralPath $redist -File -Recurse | Where-Object Name -In $libraries)
+          Write-Host ('Matching library filenames in VC REDIST: ' + $listed.Count)
+          $listed | ForEach-Object { [IO.Path]::GetRelativePath($redist, $_.FullName) }
+          $lists = @(Get-ChildItem -LiteralPath @($install, (Join-Path $install 'VC'), $toolset.FullName) -File -Filter 'redist.txt')
+          $lists += @(Get-ChildItem -LiteralPath $redist -File -Filter 'redist.txt' -Recurse)
+          Write-Host ('Local REDIST.txt lists in Visual Studio and VC roots: ' + $lists.Count)
+          foreach ($list in $lists) {
+            'REDIST list: {0} {1}' -f [IO.Path]::GetRelativePath($install, $list.FullName), (Get-FileHash -Algorithm SHA256 $list.FullName).Hash
+            Select-String -LiteralPath $list.FullName -Pattern '\b(libcmt|libvcruntime|libucrt|msvcrt)\.lib\b' | ForEach-Object Line
+          }
           $exe = Join-Path $release certtally.exe
           Get-FileHash -Algorithm SHA256 $exe
           $imports = & $dumpbin /DEPENDENTS $exe
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $imports
-          if (($imports -join "`n") -notmatch '\bVCRUNTIME\d+(?:_\d+)?\.dll\b') { throw 'No runtime DLL import' }
+          if (($imports -join "`n") -match '\bVCRUNTIME\d+(?:_\d+)?\.dll\b') { throw 'Unexpected runtime DLL import for the static trial' }
           $maps = @(Get-ChildItem $release -File -Filter 'certtally*.map' -Recurse)
           if ($maps.Count -ne 1) { throw 'Expected one CertTally release link map' }
           $crt = @(Select-String -Path $maps[0].FullName -Pattern '(?i)\b(?:libcmt|libvcruntime|libucrt|msvcrt|vcruntime|ucrt)(?:\.lib)?\s*:[^\s]+')
-          if (-not $crt.Count) { throw 'No CRT link entries found' }
-          $crt.Matches.Value | Sort-Object -Unique
+          $objects = @($crt.Matches.Value | Sort-Object -Unique)
+          if (-not ($objects -match '(?i)^libcmt(?:\.lib)?\s*:') -or -not ($objects -match '(?i)^libvcruntime(?:\.lib)?\s*:')) { throw 'Expected static CRT entries were not found' }
+          $objects
       - name: Encrypt release candidate
         if: inputs.package_candidates == true
         env:
