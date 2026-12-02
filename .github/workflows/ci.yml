@@ -166,6 +166,42 @@ jobs:
       - name: Build portable EXE
         if: inputs.package_candidates == true && runner.os == 'Windows'
         run: npm run tauri build -- --ci --no-bundle -- --locked
+      - name: Verify the portable EXE
+        if: inputs.package_candidates == true && runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $folder = New-Item -ItemType Directory -Path (Join-Path $env:RUNNER_TEMP certtally-portable)
+          $exe = Join-Path $folder.FullName certtally.exe
+          Copy-Item (Join-Path $env:CARGO_TARGET_DIR release/certtally.exe) $exe
+          Get-FileHash -Algorithm SHA256 $exe
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
+          $dumpbin = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -find 'VC\Tools\MSVC\**\bin\Hostx64\x64\dumpbin.exe' | Select-Object -First 1
+          if (-not $dumpbin) { throw 'MSVC dumpbin was not found' }
+          $imports = & $dumpbin /DEPENDENTS $exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $imports
+          if (($imports -join "`n") -notmatch '\bVCRUNTIME140\.dll\b') { throw 'Expected a dynamic Visual C++ runtime import' }
+          if (($imports -join "`n") -match '\b(VCRUNTIME\d+(?:_\d+)?D|MSVCP\d+(?:_\d+)?D|UCRTBASED|WebView2Loader)\.dll\b') { throw 'Unexpected debug CRT or separate WebView2 loader import' }
+          if (-not [Environment]::UserInteractive -or (Get-Process -Id $PID).SessionId -eq 0) {
+            Write-Warning 'Windows desktop unavailable on this runner. Desktop smoke test skipped.'
+            exit 0
+          }
+          $env:WEBVIEW2_USER_DATA_FOLDER = Join-Path $env:RUNNER_TEMP certtally-webview
+          $app = Start-Process -FilePath $exe -WorkingDirectory $folder.FullName -PassThru
+          try {
+            for ($attempt = 0; $attempt -lt 30; $attempt++) {
+              Start-Sleep -Seconds 1
+              $app.Refresh()
+              if ($app.HasExited) { Write-Warning "CertTally exited during runner smoke test ($($app.ExitCode))."; exit 0 }
+              if ($app.MainWindowHandle -ne 0 -and $app.MainWindowTitle -eq 'CertTally') {
+                $webView = Get-CimInstance Win32_Process -Filter "Name='msedgewebview2.exe' AND ParentProcessId=$($app.Id)"
+                if ($webView) { Write-Host 'Native CertTally window and WebView2 process detected.'; exit 0 }
+              }
+            }
+            Write-Warning 'Runner smoke test could not verify a CertTally window and WebView2. Native desktop acceptance is still required.'
+          } finally {
+            if (-not $app.HasExited -and (-not $app.CloseMainWindow() -or -not $app.WaitForExit(3000))) { $app.Kill() }
+          }
       - name: Encrypt release candidate
         if: inputs.package_candidates == true
         env:

@@ -44,6 +44,8 @@ Report the proposed commit, CI, test and licensing results before creating the t
 
 The Windows portable EXE is distributed without Authenticode for stable releases and prereleases. Microsoft Defender SmartScreen may warn about it, and Smart App Control may block it. The Ed25519 manifest covers the exact bytes of both executables. It provides CertTally release verification independently of Windows publisher verification.
 
+Windows links the Visual C++ runtime dynamically. Keep the runtime DLLs and installer out of the release. Test the portable EXE on Windows with WebView2 and the x64 runtime installed. [Microsoft Visual C++ Redistributable x64](https://aka.ms/vc14/vc_redist.x64.exe)
+
 After native acceptance and license review, sign the manifest offline. Return to the connected checkout to create the draft:
 
 ```sh
