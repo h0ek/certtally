@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
-[[ $# -eq 4 ]] || { printf 'Usage: %s TAG SIGNED_DIRECTORY NOTES_FILE TAG_RUN_ID\n' "$0" >&2; exit 2; }
+[[ $# -eq 4 ]] || { printf 'Usage: %s TAG SIGNED_DIRECTORY NOTES_FILE APPROVED_RUN_ID\n' "$0" >&2; exit 2; }
 tag=$1
 directory=$(realpath -- "$2")
 notes=$(realpath -- "$3")
 run=$4
 repository=h0ek/certtally
-cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+cd -- "$(git rev-parse --show-toplevel)"
 [[ $run =~ ^[1-9][0-9]*$ && -d $directory && -f $notes && -s $notes ]]
 for tool in node cargo gh git tar; do command -v "$tool" >/dev/null; done
 channel=$(node scripts/release-build.mjs classify "$tag")
@@ -26,13 +26,18 @@ fi
 proof=$(mktemp -d)
 trap 'rm -rf -- "$proof"' EXIT
 gh api --hostname github.com "repos/$repository/actions/runs/$run" > "$proof/run.json"
-attempt=$(node scripts/candidate-provenance.mjs attempt "$proof/run.json" "$tag" "$commit")
+attempt=$(node --input-type=module -e '
+  import { readFileSync } from "node:fs";
+  import { verifyCandidateRun } from "./scripts/candidate-provenance.mjs";
+  const [file, tag, commit] = process.argv.slice(1);
+  console.log(verifyCandidateRun(JSON.parse(readFileSync(file, "utf8")), tag, commit, true).attempt);
+' "$proof/run.json" "$tag" "$commit")
 gh run download "$run" --repo "$repository" --dir "$proof" \
     --name "certtally-linux-x86_64-receipt-attempt-$attempt" \
     --name "certtally-windows-x86_64-receipt-attempt-$attempt"
 
+node scripts/candidate-provenance.mjs review "$proof/run.json" "$tag" "$commit" "$proof" "$directory"
 GITHUB_REF="refs/tags/$tag" node scripts/release-build.mjs prepare "$directory" "$tag"
-node scripts/candidate-provenance.mjs verify "$proof/run.json" "$tag" "$commit" "$proof" "$directory"
 tar -tzf "$directory/THIRD-PARTY-LICENSES.tar.gz" >/dev/null
 
 version=${tag#v}

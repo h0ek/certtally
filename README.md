@@ -38,7 +38,7 @@ CertTally helps people with professional certifications keep track of what they 
 
 ## Run CertTally
 
-When a build is published, you’ll find it on [GitHub Releases](https://github.com/h0ek/certtally/releases). If there’s no download for your platform yet, follow the build instructions below.
+Download the AppImage or portable EXE and check it against `SHA256SUMS`. [GitHub Releases](https://github.com/h0ek/certtally/releases)
 
 **Linux (x86_64).** Download the AppImage, make it executable and run it from the download directory:
 
@@ -67,7 +67,7 @@ CertTally stores your records in local SQLite databases and copies attachments i
 - **Linux:** `~/.local/share/certtally/` by default, or `$XDG_DATA_HOME/certtally/` when `XDG_DATA_HOME` is an absolute path. An empty or relative value uses the default.
 - **Windows:** `%APPDATA%\certtally\`, even when you run the portable EXE from another folder.
 
-Close any older CertTally instance before opening this build. If the previous `space.outer.certtally` folder contains application data and the new folder is absent, CertTally copies and checks the data before using it. Keep the previous folder until you’ve verified your profiles and attachments. If the previous folder holds application data and the new folder already exists, CertTally stops before opening a profile unless it has already completed a migration. With the app closed, back up both folders, move the unused one aside and try again. Appearance and other interface preferences stay in the existing WebView storage.
+Close older CertTally instances before moving to this version. CertTally can copy and verify data from `space.outer.certtally` into the new location. Keep the old folder until you have checked your profiles and attachments. If CertTally reports a conflict between both folders, close it, back up both folders and move the unused one aside before trying again. Interface preferences stay in the existing WebView storage.
 
 You can use your records and the bundled templates offline, without an account. Online catalogue access and update checks are available only in builds with the project’s public signing keys and signed metadata configured. Startup checks are off by default. Backups and exports are unencrypted, so keep them somewhere private.
 
